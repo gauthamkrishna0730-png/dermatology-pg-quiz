@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Quiz – Dermatology PG Quiz</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',Arial,sans-serif; background:#0d1117; color:#e6edf3; min-height:100vh; }
+  .header { background:linear-gradient(135deg,#2d2200,#1a1400); padding:30px 40px; border-bottom:1px solid #30363d; }
+  .back { color:#f0883e; text-decoration:none; font-size:0.9em; margin-bottom:8px; display:block; }
+  .header h1 { font-size:1.8em; font-weight:800; color:#f0883e; }
+  .header p { color:#8b949e; }
+  .quiz-container { max-width:800px; margin:40px auto; padding:0 20px; }
+  .score-bar { display:flex; gap:20px; background:#161b22; border:1px solid #30363d; border-radius:10px; padding:16px 24px; margin-bottom:24px; align-items:center; flex-wrap:wrap; }
+  .score-item { text-align:center; }
+  .score-num { font-size:1.8em; font-weight:800; }
+  .score-label { font-size:0.75em; color:#8b949e; text-transform:uppercase; }
+  .green { color:#56d364; }
+  .red { color:#f85149; }
+  .blue { color:#58a6ff; }
+  .orange { color:#f0883e; }
+  .progress-bar { flex:1; height:10px; background:#21262d; border-radius:5px; overflow:hidden; min-width:100px; }
+  .progress-fill { height:100%; background:linear-gradient(90deg, #238636, #56d364); transition:width 0.3s; }
+  .card { background:#161b22; border:1px solid #30363d; border-radius:14px; padding:32px; margin-bottom:20px; }
+  .q-num { font-size:0.82em; color:#8b949e; margin-bottom:12px; }
+  .q-cat { display:inline-block; padding:3px 10px; border-radius:12px; font-size:0.78em; font-weight:700; background:#1f6feb22; color:#58a6ff; border:1px solid #1f6feb44; margin-bottom:12px; }
+  .question { font-size:1.15em; font-weight:600; color:#f0f6fc; margin-bottom:24px; line-height:1.6; }
+  .options { display:grid; gap:10px; }
+  .option { padding:14px 18px; background:#0d1117; border:2px solid #30363d; border-radius:10px; cursor:pointer; font-size:0.95em; transition:all 0.2s; color:#e6edf3; text-align:left; }
+  .option:hover:not(:disabled) { border-color:#58a6ff; background:#1c2128; }
+  .option.correct { border-color:#56d364 !important; background:#0f3d0f !important; color:#56d364; }
+  .option.wrong { border-color:#f85149 !important; background:#3d0f0f !important; color:#f85149; }
+  .option.reveal { border-color:#56d364 !important; background:#0f2d0f !important; color:#56d364; }
+  .option:disabled { cursor:default; }
+  .explanation { background:#1c2128; border:1px solid #30363d; border-left:4px solid #58a6ff; border-radius:8px; padding:14px 18px; margin-top:16px; font-size:0.9em; color:#c9d1d9; line-height:1.6; display:none; }
+  .explanation.show { display:block; }
+  .explanation strong { color:#79c0ff; }
+  .btn-row { display:flex; gap:12px; margin-top:20px; flex-wrap:wrap; }
+  .btn { padding:12px 24px; border:none; border-radius:8px; font-size:0.95em; cursor:pointer; font-weight:600; transition:all 0.2s; }
+  .btn-next { background:#1f6feb; color:white; }
+  .btn-next:hover { background:#388bfd; }
+  .btn-restart { background:#238636; color:white; }
+  .btn-restart:hover { background:#2ea043; }
+  .btn-cat { background:#21262d; color:#8b949e; border:1px solid #30363d; }
+  .btn-cat.active { background:#9e6a03; color:white; border-color:#9e6a03; }
+  .cat-filter { display:flex; gap:8px; flex-wrap:wrap; padding:20px 0; }
+  .finished { text-align:center; padding:40px; }
+  .finished h2 { font-size:2em; font-weight:800; color:#f0883e; margin-bottom:12px; }
+  .final-score { font-size:3em; font-weight:900; color:#56d364; }
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="index.html" class="back">← Back to Index</a>
+  <h1>⚡ Quick Quiz Mode</h1>
+  <p>Test your knowledge of dermatology eponyms, signs, and buzzwords</p>
+</div>
+<div class="quiz-container">
+  <div class="score-bar">
+    <div class="score-item"><div class="score-num green" id="correct">0</div><div class="score-label">Correct</div></div>
+    <div class="score-item"><div class="score-num red" id="wrong">0</div><div class="score-label">Wrong</div></div>
+    <div class="score-item"><div class="score-num blue" id="qnum">0</div><div class="score-label">Questions</div></div>
+    <div class="score-item"><div class="score-num orange" id="pct">0%</div><div class="score-label">Score</div></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+  <div class="cat-filter" id="catFilter">
+    <button class="btn-cat active" onclick="setCat('all',this)">All Topics</button>
+    <button class="btn-cat" onclick="setCat('signs',this)">Clinical Signs</button>
+    <button class="btn-cat" onclick="setCat('derm',this)">Dermoscopy</button>
+    <button class="btn-cat" onclick="setCat('histo',this)">Histopathology</button>
+    <button class="btn-cat" onclick="setCat('food',this)">Food/Animal</button>
+    <button class="btn-cat" onclick="setCat('acronym',this)">Acronyms</button>
+    <button class="btn-cat" onclick="setCat('syndrome',this)">Syndromes</button>
+  </div>
+  <div id="quizArea"></div>
+</div>
+<script>
+const ALL_QUESTIONS = [
+  // SIGNS
+  {cat:'signs', q:"Nikolsky's sign is MOST characteristically positive in which condition?", opts:["Bullous Pemphigoid","Pemphigus Vulgaris","Dermatitis Herpetiformis","Epidermolysis Bullosa"], ans:1, exp:"Nikolsky sign = easy shearing of skin by tangential pressure. It is POSITIVE in Pemphigus Vulgaris (intraepidermal), TEN and SSSS. It is NEGATIVE in Bullous Pemphigoid (subepidermal, strong blistering)."},
+  {cat:'signs', q:"Auspitz sign (pinpoint bleeding on scale removal) is MOST specific for:", opts:["Psoriasis","Pityriasis Rosea","Seborrhoeic Dermatitis","Lichen Planus"], ans:0, exp:"Auspitz sign is seen in Psoriasis and also in Darier's disease and actinic keratosis. Bleeding occurs when scales are removed progressively exposing dermal papillae capillaries."},
+  {cat:'signs', q:"Which sign is PATHOGNOMONIC of Neurofibromatosis Type 1?", opts:["Crowe's Sign","Buttonhole Sign","Patrick Yesudian Sign","Lisch Nodules"], ans:0, exp:"Crowe's sign (axillary/inguinal freckling) is ONE of the 7 diagnostic criteria for NF1. Buttonhole sign is characteristic but also seen in anetoderma. Lisch nodules are iris hamartomas — also diagnostic but not skin signs."},
+  {cat:'signs', q:"The GROOVE SIGN (Greenblatt) is seen in which condition?", opts:["Lymphogranuloma Venereum","Donovanosis","Chancroid","Primary Syphilis"], ans:0, exp:"Groove sign = groove between inguinal and femoral lymph node enlargement separated by Poupart's (inguinal) ligament. PATHOGNOMONIC of LGV (Chlamydia trachomatis L1/L2/L3 serovars)."},
+  {cat:'signs', q:"Darier's sign (urtication after rubbing) is characteristic of:", opts:["Lichen Planus","Mastocytosis","Bullous Pemphigoid","Dermatitis Herpetiformis"], ans:1, exp:"Darier's sign = urtication, flare and wheal after rubbing a mastocytoma — mast cell degranulation. Seen in urticaria pigmentosa, mastocytoma, and systemic mastocytosis."},
+  {cat:'signs', q:"Which dermatological sign helps DISTINGUISH erysipelas from cellulitis?", opts:["Pastia's Sign","Milian's Ear Sign","Forschheimer's Sign","Buschke-Ollendorff Sign"], ans:1, exp:"Milian's Ear Sign: Ear pinna IS involved in erysipelas (superficial, involves lymphatics), but is SPARED in cellulitis (deep dermis/subcutaneous). Key differential point."},
+  {cat:'signs', q:"Gottron's sign and Shawl sign are hallmarks of:", opts:["Systemic Lupus Erythematosus","Polymyositis","Dermatomyositis","Systemic Sclerosis"], ans:2, exp:"Dermatomyositis has PATHOGNOMONIC skin signs: Gottron's papules/sign (knuckle erythema), Shawl sign (posterior neck/shoulders), V-sign (anterior chest), Holster sign (lateral thighs), Heliotrope rash (periorbital)."},
+  {cat:'signs', q:"Hutchinson's sign in nails (periungual pigmentation) is a warning sign for:", opts:["Lichen Planus of Nail","Subungual Melanoma","Onychomycosis","Nail Psoriasis"], ans:1, exp:"Hutchinson's sign = pigmentation extending from nail bed/matrix to proximal nail fold and cuticle. Highly suspicious for SUBUNGUAL MELANOMA. Must biopsy. Pseudo-Hutchinson = benign ethnic pigmentation visible through transparent nail fold."},
+  {cat:'signs', q:"The LESER-TRELAT sign is associated with:", opts:["Rheumatoid Arthritis","Internal Malignancy","Systemic Lupus","Diabetes Mellitus"], ans:1, exp:"Leser-Trelat sign = sudden explosive eruption of multiple seborrhoeic keratoses with pruritus — paraneoplastic sign of internal malignancy (GI adenocarcinoma, lymphoma, lung cancer)."},
+  {cat:'signs', q:"Love's sign (point tenderness to pinhead) is PATHOGNOMONIC of:", opts:["Blue Rubber Bleb Nevus","Glomus Tumor","Angiolipoma","Eccrine Spiradenoma"], ans:1, exp:"Love's sign = exact localization of intense point tenderness with a pinhead/pin. PATHOGNOMONIC of glomus tumor (subungual location most common). Part of BENGAL DOCS mnemonic for painful nodules."},
+  // DERMOSCOPY
+  {cat:'derm', q:"EXCLAMATION MARK HAIR on trichoscopy is a hallmark of:", opts:["Tinea Capitis","Trichotillomania","Alopecia Areata","Frontal Fibrosing Alopecia"], ans:2, exp:"Exclamation mark hair = darker thick distal tip with thin tapered pale proximal shaft. CLASSIC trichoscopy finding in Alopecia Areata. Comma hair = tinea capitis."},
+  {cat:'derm', q:"COMMA-shaped hairs on trichoscopy are MOST specific for:", opts:["Alopecia Areata","Tinea Capitis","Trichotillomania","Lichen Planopilaris"], ans:1, exp:"Comma hairs = short, c-shaped, fractured hair shafts of homogeneous thickness. Highly SPECIFIC for tinea capitis. Corkscrew hairs also seen in tinea capitis in African hair."},
+  {cat:'derm', q:"BLUE-WHITE VEIL in dermoscopy is most associated with:", opts:["Seborrhoeic Keratosis","Basal Cell Carcinoma","Melanoma","Dermatofibroma"], ans:2, exp:"Blue-white veil = confluent blue pigmentation with overlying white ground-glass haze over a raised area. One of the most important melanoma-specific features in dermoscopy."},
+  {cat:'derm', q:"ARBORIZING TELANGIECTASIA (tree-like branching vessels) on dermoscopy is characteristic of:", opts:["Psoriasis","Squamous Cell Carcinoma","Basal Cell Carcinoma","Kaposi Sarcoma"], ans:2, exp:"Arborizing (branching tree-like) telangiectasias are the MOST characteristic dermoscopic feature of BCC. Sharp focusing of vessel walls distinguishes them from normal vessels."},
+  {cat:'derm', q:"WICKHAM'S STRIAE on dermoscopy are seen in:", opts:["Lichen Planus","Psoriasis","Pityriasis Rosea","Lichen Simplex Chronicus"], ans:0, exp:"Wickham's striae = polymorphic pearly whitish structures in reticular, annular, or leaf-venation patterns on dermoscopy of Lichen Planus. Highly characteristic. Represent areas of epidermal thickening."},
+  {cat:'derm', q:"DELTA-WING JET SIGN (contrail sign) is the dermoscopic hallmark of:", opts:["Pediculosis","Scabies","Onchocerciasis","Dermatophytosis"], ans:1, exp:"Delta-wing jet/contrail sign = white S-shaped line corresponding to the irregular burrow excavated by the scabies mite (Sarcoptes scabiei). The brown triangle at the end = the mite's head (hang glider sign)."},
+  {cat:'derm', q:"BAMBOO HAIR (ball-in-cup appearance) on trichoscopy is seen in:", opts:["Trichotillomania","Monilethrix","Netherton Syndrome","Trichothiodystrophy"], ans:2, exp:"Bamboo hair = Trichorrhexis Invaginata = ball in cup appearance. PATHOGNOMONIC of Netherton Syndrome. SPINK5 gene mutation. Also seen sporadically in atopic eczema."},
+  {cat:'derm', q:"AURORA BOREALIS PATTERN on onychoscopy is seen in:", opts:["Nail Psoriasis","Onychomycosis","Nail Melanoma","Lichen Planus of Nail"], ans:1, exp:"Aurora Borealis pattern = parallel bands of different colors in an onycholytic nail plate — looks like northern lights. Characteristic dermoscopic finding in onychomycosis."},
+  // HISTOPATHOLOGY
+  {cat:'histo', q:"SAW-TOOTH appearance on histopathology is characteristic of:", opts:["Psoriasis","Lichen Planus","Pemphigus Vulgaris","Dermatitis Herpetiformis"], ans:1, exp:"Saw-tooth pattern = irregular acanthosis of the malpighian layer in triangular pattern, giving a saw-tooth DEJ appearance. Classic of Lichen Planus. Also: lichenoid drug eruptions, LP-like keratoses."},
+  {cat:'histo', q:"TOMBSTONE PATTERN on histopathology is seen in:", opts:["Bullous Pemphigoid","Lichen Planus","Pemphigus Vulgaris","Porphyria Cutanea Tarda"], ans:2, exp:"Tombstone pattern = basal cells remaining adherent to basement membrane after suprabasal acantholysis in Pemphigus Vulgaris. The standing basal cells look like tombstones."},
+  {cat:'histo', q:"SPAGHETTI AND MEATBALLS on KOH preparation/microscopy is seen in:", opts:["Dermatophytosis","Pityriasis Versicolor","Candidiasis","Aspergillosis"], ans:1, exp:"Spaghetti and meatballs = short septate hyphae (spaghetti) + round spores (meatballs) of Malassezia furfur in Pityriasis Versicolor. Classic KOH prep appearance."},
+  {cat:'histo', q:"DILAPIDATED BRICK WALL appearance is the hallmark histology of:", opts:["Darier Disease","Hailey-Hailey Disease","Grover Disease","Pemphigus Foliaceus"], ans:1, exp:"Dilapidated brick wall = suprabasal clefting with extensive loss of intercellular bridges (acantholysis throughout epidermis) in Hailey-Hailey disease (ATP2C1 mutation). Darier = dyskeratosis (corps ronds and grains)."},
+  {cat:'histo', q:"SAFETY PIN APPEARANCE of organisms is seen in:", opts:["Chancroid","Donovanosis","Lymphogranuloma Venereum","Primary Syphilis"], ans:1, exp:"Safety pin appearance = bipolar staining of Calymmatobacterium granulomatis (Donovan bodies) within macrophages in Donovanosis (Granuloma Inguinale). Wright-Giemsa stain."},
+  {cat:'histo', q:"FESTOONED PAPILLAE on histopathology are characteristic of:", opts:["Pemphigus Vulgaris","Bullous Pemphigoid","Porphyria Cutanea Tarda","Dermatitis Herpetiformis"], ans:2, exp:"Festooned papillae = dermal papillae protruding upward into the blister cavity. Classic of Porphyria Cutanea Tarda (PCT). Along with caterpillar bodies = strong PCT indicator."},
+  // FOOD/ANIMAL
+  {cat:'food', q:"APPLE JELLY NODULES on diascopy are MOST characteristic of:", opts:["Sarcoidosis","Lupus Vulgaris (cutaneous TB)","Secondary Syphilis","Leishmaniasis"], ans:1, exp:"Apple jelly nodules = yellow-brown translucent macules seen on glass slide pressure (diascopy) of Lupus Vulgaris (most common form of cutaneous TB). Also seen in sarcoidosis and leishmaniasis."},
+  {cat:'food', q:"BLUEBERRY MUFFIN BABY appearance in a neonate is MOST commonly due to:", opts:["Congenital CMV","Congenital Rubella Syndrome","Neonatal Lupus","Transient Neonatal Pustular Melanosis"], ans:1, exp:"Blueberry muffin baby = widespread neonatal purpuric papules/nodules from dermal extramedullary hematopoiesis. MOST common cause = Congenital Rubella Syndrome. Also: CMV, toxoplasmosis, leukemia."},
+  {cat:'food', q:"LEONINE FACIES is MOST characteristically seen in:", opts:["Acromegaly","Lepromatous Leprosy","Myxedema","Psoriasis"], ans:1, exp:"Leonine facies = deeply furrowed, lumpy face with loss of eyebrows and eyelashes (madarosis) resembling a lion. Most characteristically: Lepromatous Leprosy. Also: Mycosis fungoides (erythroderma stage), Leishmaniasis."},
+  {cat:'food', q:"PEAU D'ORANGE (orange-peel skin) in the breast is due to:", opts:["Lymphedema of subcutaneous tissue","Dermal invasion by carcinoma causing tethering","Inflammatory response","Infection"], ans:1, exp:"Peau d'orange = dermal edema with follicular tethering creating dimpled orange-peel appearance. In breast cancer = dermal lymphatic invasion by carcinoma. Also seen in lymphedema, rosacea, myxedema."},
+  {cat:'food', q:"CHAMPAGNE BOTTLE LEG is a descriptive term for:", opts:["Lipedema","Chronic Lipodermatosclerosis","Elephantiasis","Pretibial Myxedema"], ans:1, exp:"Champagne bottle leg = characteristic shape in Chronic Lipodermatosclerosis — wide thighs with narrow ankles due to subcutaneous fibrosis and induration, resembling an inverted champagne bottle."},
+  // ACRONYMS
+  {cat:'acronym', q:"In LEOPARD syndrome, what does the 'A' stand for?", opts:["Atrial defects","Abnormal genitalia","Aortic stenosis","Anemia"], ans:1, exp:"LEOPARD = Lentigines, ECG conduction defects, Ocular hypertelorism, Pulmonary stenosis, Abnormal genitalia, Retardation of growth, Deafness. 'A' = Abnormal genitalia. PTPN11/RAF1 mutation; AD."},
+  {cat:'acronym', q:"DRESS syndrome is MOST commonly caused by:", opts:["Penicillin","NSAIDs","Anticonvulsants and Allopurinol","Tetracyclines"], ans:2, exp:"DRESS = Drug Rash with Eosinophilia and Systemic Symptoms. MOST commonly: anticonvulsants (carbamazepine, phenytoin, lamotrigine), allopurinol, sulfonamides, dapsone. HHV-6 reactivation is key."},
+  {cat:'acronym', q:"CREST syndrome refers to LIMITED form of systemic sclerosis. 'E' stands for:", opts:["Ecchymosis","Erythema","Esophageal dysmotility","Eosinophilia"], ans:2, exp:"CREST = Calcinosis, Raynaud's, Esophageal dysmotility, Sclerodactyly, Telangiectasia. Anti-centromere antibody positive. High risk of pulmonary arterial hypertension."},
+  {cat:'acronym', q:"In POEMS syndrome, skin changes include all EXCEPT:", opts:["Hyperpigmentation","Hypertrichosis","Skin atrophy","Hemangiomas"], ans:2, exp:"POEMS skin changes: hyperpigmentation, hypertrichosis, hemangiomas, white nails, plethora, acrocyanosis, flushing, and hardened skin. Skin ATROPHY is NOT a feature."},
+  // SYNDROMES
+  {cat:'syndrome', q:"The gene mutated in COWDEN SYNDROME is:", opts:["APC","PTCH1","PTEN","NF1"], ans:2, exp:"Cowden syndrome = PTEN hamartoma tumor syndrome. PTEN gene (10q23). Features: trichilemmomas, acral keratoses, sclerotic fibromas, oral papillomas. High risk: breast cancer (85%), thyroid, uterine."},
+  {cat:'syndrome', q:"NETHERTON SYNDROME is caused by a mutation in:", opts:["FLG","SPINK5","ATP2A2","KRT14"], ans:1, exp:"Netherton Syndrome = SPINK5 gene (LEKTI protein). AR inheritance. Triad: ichthyosis linearis circumflexa + bamboo hair (trichorrhexis invaginata) + atopy. Hypernatremia in neonates is a risk."},
+  {cat:'syndrome', q:"Palmar/plantar PITS are characteristic of which syndrome?", opts:["Cowden Syndrome","Gorlin Syndrome (BCNS)","Gardner Syndrome","Muir-Torre Syndrome"], ans:1, exp:"Gorlin Syndrome (Basal Cell Nevus Syndrome) = PTCH1 mutation (Hedgehog pathway). Features: multiple BCCs, palmoplantar pits (PATHOGNOMONIC), jaw keratocysts, calcified falx cerebri, bifid ribs, medulloblastoma."},
+  {cat:'syndrome', q:"XERODERMA PIGMENTOSUM primarily involves a defect in:", opts:["Base excision repair","Nucleotide excision repair","Mismatch repair","Homologous recombination"], ans:1, exp:"XP = defect in Nucleotide Excision Repair (NER). 8 complementation groups (XPA-XPG + XPV). XPV = translesion synthesis defect. RESULT: 1000× increased risk of UV-induced skin cancers before age 10."},
+  {cat:'syndrome', q:"BAZEX SYNDROME (Acrokeratosis Paraneoplastica) is MOST commonly associated with:", opts:["Gastric adenocarcinoma","Oropharyngeal and laryngeal SCC","Lymphoma","Pancreatic cancer"], ans:1, exp:"Bazex syndrome: psoriasiform acral plaques + nail dystrophy as paraneoplastic sign. MOST common primary: Oropharynx/larynx (48.6%), lung (17.7%), esophagus (10.6%). Usually precedes cancer diagnosis."},
+];
+
+let filtered = [];
+let currentIdx = 0;
+let correct = 0, wrong = 0;
+let answered = false;
+let selectedCat = 'all';
+
+function setCat(cat, btn) {
+  selectedCat = cat;
+  document.querySelectorAll('.btn-cat').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  restartQuiz();
+}
+
+function restartQuiz() {
+  correct = 0; wrong = 0; currentIdx = 0; answered = false;
+  filtered = ALL_QUESTIONS.filter(q => selectedCat === 'all' || q.cat === selectedCat);
+  shuffle(filtered);
+  updateScore();
+  renderQ();
+}
+
+function shuffle(arr) {
+  for (let i = arr.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+}
+
+function updateScore() {
+  document.getElementById('correct').textContent = correct;
+  document.getElementById('wrong').textContent = wrong;
+  document.getElementById('qnum').textContent = currentIdx;
+  const total = correct + wrong;
+  const pct = total > 0 ? Math.round(correct/total*100) : 0;
+  document.getElementById('pct').textContent = pct + '%';
+  const progress = filtered.length > 0 ? Math.round(currentIdx/filtered.length*100) : 0;
+  document.getElementById('progressFill').style.width = progress + '%';
+}
+
+function renderQ() {
+  const area = document.getElementById('quizArea');
+  if (currentIdx >= filtered.length) {
+    const total = correct + wrong;
+    const pct = total > 0 ? Math.round(correct/total*100) : 0;
+    area.innerHTML = `<div class="finished card">
+      <h2>🎉 Quiz Complete!</h2>
+      <div class="final-score">${pct}%</div>
+      <p style="color:#8b949e;margin:12px 0">You scored ${correct} out of ${total} questions</p>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn btn-restart" onclick="restartQuiz()">Restart Quiz</button>
+      </div>
+    </div>`;
+    return;
+  }
+  const q = filtered[currentIdx];
+  const catNames = {signs:'Clinical Signs', derm:'Dermoscopy', histo:'Histopathology', food:'Food/Animal', acronym:'Acronyms', syndrome:'Syndromes'};
+  area.innerHTML = `
+    <div class="card">
+      <div class="q-num">Question ${currentIdx+1} of ${filtered.length}</div>
+      <div class="q-cat">${catNames[q.cat] || q.cat}</div>
+      <div class="question">${q.q}</div>
+      <div class="options" id="opts">
+        ${q.opts.map((opt, i) => `<button class="option" id="opt${i}" onclick="select(${i})">${String.fromCharCode(65+i)}. ${opt}</button>`).join('')}
+      </div>
+      <div class="explanation" id="explanation">
+        <strong>Explanation:</strong> ${q.exp}
+      </div>
+    </div>
+    <div class="btn-row" id="btnRow" style="display:none">
+      <button class="btn btn-next" onclick="nextQ()">Next Question →</button>
+    </div>
+  `;
+  answered = false;
+}
+
+function select(chosen) {
+  if (answered) return;
+  answered = true;
+  const q = filtered[currentIdx];
+  const opts = document.querySelectorAll('.option');
+  opts.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.ans) btn.classList.add('correct');
+    else if (i === chosen) btn.classList.add('wrong');
+  });
+  if (chosen === q.ans) correct++; else wrong++;
+  currentIdx++;
+  document.getElementById('explanation').classList.add('show');
+  document.getElementById('btnRow').style.display = 'flex';
+  updateScore();
+}
+
+function nextQ() {
+  renderQ();
+}
+
+// Init
+restartQuiz();
+</script>
+</body>
+</html>

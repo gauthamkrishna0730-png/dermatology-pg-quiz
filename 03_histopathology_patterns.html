@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histopathology Named Patterns – Dermatology PG Quiz</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',Arial,sans-serif; background:#0d1117; color:#e6edf3; }
+  .header { background:linear-gradient(135deg,#2d1a1a,#1a0d0d); padding:30px 40px; border-bottom:1px solid #30363d; }
+  .back { color:#f78166; text-decoration:none; font-size:0.9em; margin-bottom:8px; display:block; }
+  .header h1 { font-size:1.8em; font-weight:800; color:#f78166; }
+  .header p { color:#8b949e; font-size:0.95em; }
+  .controls { padding:20px 40px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; background:#161b22; border-bottom:1px solid #21262d; }
+  .search { flex:1; min-width:250px; padding:10px 16px; background:#0d1117; border:1px solid #30363d; border-radius:8px; color:#e6edf3; font-size:0.95em; outline:none; }
+  .search:focus { border-color:#f78166; }
+  .container { padding:20px 40px; max-width:1400px; margin:0 auto; }
+  .tip-box { background:#1c2128; border:1px solid #f7816633; border-left:4px solid #f78166; border-radius:8px; padding:14px 18px; margin-bottom:20px; font-size:0.88em; color:#8b949e; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; }
+  .card { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:18px; transition:all 0.2s; }
+  .card:hover { border-color:#f78166; transform:translateY(-2px); }
+  .card-title { font-size:1em; font-weight:700; color:#ffa198; margin-bottom:6px; }
+  .card-alt { font-size:0.8em; color:#8b949e; margin-bottom:8px; }
+  .card-disease { font-size:0.85em; color:#79c0ff; font-weight:600; margin-bottom:8px; }
+  .card-desc { font-size:0.88em; color:#c9d1d9; line-height:1.5; }
+  .cat-tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.72em; font-weight:700; margin-bottom:8px; }
+  .hidden { display:none; }
+  .count-bar { color:#8b949e; font-size:0.85em; margin-bottom:16px; }
+  .no-results { text-align:center; padding:60px; color:#8b949e; }
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="index.html" class="back">← Back to Index</a>
+  <h1>🧫 Histopathology Named Patterns in Dermatology</h1>
+  <p>Classic dermatopathology appearances used to describe and diagnose skin conditions</p>
+</div>
+<div class="controls">
+  <input type="text" class="search" id="searchBox" placeholder="Search pattern name or disease..." oninput="filterCards()">
+</div>
+<div class="container">
+  <div class="tip-box">💡 <strong>Exam Tip:</strong> Most tested histo patterns in PG exams: <strong>Saw-tooth (LP)</strong>, <strong>Church spire (hyperkeratotic SK/verruca)</strong>, <strong>Tombstone (Pemphigus)</strong>, <strong>Dilapidated brick wall (Hailey-Hailey)</strong>, <strong>Spaghetti & meatball (PV)</strong>, <strong>Sandwich sign (tinea)</strong>, <strong>Onion skin (leprosy/borderline)</strong>, <strong>Safety pin (Donovanosis)</strong>, <strong>Swarm of bees (AA)</strong>, <strong>Fried egg (mast cells)</strong>.</div>
+  <div class="count-bar" id="countBar">Showing all patterns</div>
+  <div class="cards" id="cardsContainer">
+    <div class="card" data-text="saw-tooth saw tooth irregular lichen planus lichenoid drug">
+      <div class="cat-tag" style="background:rgba(255,123,114,0.15);color:#ff7b72">Epidermal</div>
+      <div class="card-title">Saw-Tooth Pattern</div>
+      <div class="card-disease">🔬 Lichen Planus, Lichenoid Drug Eruptions</div>
+      <div class="card-desc">Irregular hyperplasia of the malpighian (spinous) layer in a triangular/sawtooth pattern. Zigzag shape of the dermoepidermal junction.</div>
+    </div>
+    <div class="card" data-text="church spire digitate upward extensions hyperkeratotic seborrhoeic keratosis sk verruca acanthosis nigricans">
+      <div class="cat-tag" style="background:rgba(227,179,65,0.15);color:#e3b341">Epidermal</div>
+      <div class="card-title">Church Spire Pattern</div>
+      <div class="card-disease">🔬 Hyperkeratotic SK, Verruca Vulgaris, Acrokeratosis Verruciformis, Acanthosis Nigricans</div>
+      <div class="card-desc">Digitate upward extensions of epidermis-lined papillae resembling church spires. Hyperkeratosis with papillomatosis.</div>
+    </div>
+    <div class="card" data-text="tombstone pemphigus vulgaris darier grover basal layer basement membrane suprabasal">
+      <div class="cat-tag" style="background:rgba(255,123,114,0.15);color:#ff7b72">Bullous</div>
+      <div class="card-title">Tombstone Pattern</div>
+      <div class="card-alt">Decorated / Undecorated Tombstone</div>
+      <div class="card-disease">🔬 Pemphigus Vulgaris, Darier Disease, Grover Disease, Porphyria</div>
+      <div class="card-desc">Basal layer cells remaining adherent to the basement membrane after suprabasal splitting — standing like tombstones. "Decorated" when acantholytic cells stick to them.</div>
+    </div>
+    <div class="card" data-text="dilapidated brick wall hailey hailey bullous darier grover suprabasal acantholysis">
+      <div class="cat-tag" style="background:rgba(255,123,114,0.15);color:#ff7b72">Bullous</div>
+      <div class="card-title">Dilapidated Brick Wall</div>
+      <div class="card-alt">Crumbling Brick Wall</div>
+      <div class="card-disease">🔬 Hailey-Hailey Disease, Bullous Darier's Disease, Grover Disease</div>
+      <div class="card-desc">Suprabasal clefting with extensive loss of intercellular bridges — cells partially separated like crumbling bricks in an old wall.</div>
+    </div>
+    <div class="card" data-text="spaghetti meatball pityriasis versicolor tinea short hyphae spores KOH">
+      <div class="cat-tag" style="background:rgba(63,185,80,0.15);color:#3fb950">Infectious</div>
+      <div class="card-title">Spaghetti and Meatballs</div>
+      <div class="card-disease">🔬 Pityriasis Versicolor (Malassezia furfur)</div>
+      <div class="card-desc">Short septate hyphae (spaghetti) and round spores (meatballs) on KOH preparation. Classic microscopy appearance.</div>
+    </div>
+    <div class="card" data-text="sandwich sign tinea dermatophytosis fungal hyphae orthokeratosis parakeratosis">
+      <div class="cat-tag" style="background:rgba(63,185,80,0.15);color:#3fb950">Infectious</div>
+      <div class="card-title">Sandwich Sign</div>
+      <div class="card-disease">🔬 Dermatophytosis (Tinea)</div>
+      <div class="card-desc">Hyphae present in the horny layer sandwiched between zones of orthokeratosis above and parakeratosis below.</div>
+    </div>
+    <div class="card" data-text="onion skin onion peel borderline lepromatous leprosy pacinian corpuscle perineurium">
+      <div class="cat-tag" style="background:rgba(88,166,255,0.15);color:#58a6ff">Infectious</div>
+      <div class="card-title">Onion Skin / Onion Peel Pattern</div>
+      <div class="card-disease">🔬 Borderline/Polar Lepromatous Leprosy, Pacinian Corpuscle (normal)</div>
+      <div class="card-desc">Concentric laminated layers of connective tissue/perineurium wrapped around nerve fibers. Also seen in eosinophilic angiocentric fibrosis.</div>
+    </div>
+    <div class="card" data-text="safety pin donovanosis calymmatobacterium klebsiella granulomatis bipolar staining">
+      <div class="cat-tag" style="background:rgba(63,185,80,0.15);color:#3fb950">Infectious</div>
+      <div class="card-title">Safety Pin Appearance</div>
+      <div class="card-disease">🔬 Donovanosis (Granuloma Inguinale)</div>
+      <div class="card-desc">Bipolar staining of Calymmatobacterium granulomatis organisms within macrophages (Donovan bodies) resembling a closed safety pin.</div>
+    </div>
+    <div class="card" data-text="swarm bees alopecia areata peribulbar perifollicular lymphocytic infiltrate leishmaniasis">
+      <div class="cat-tag" style="background:rgba(121,192,255,0.15);color:#79c0ff">Hair</div>
+      <div class="card-title">Swarm of Bees</div>
+      <div class="card-disease">🔬 Active Alopecia Areata, Leishmaniasis</div>
+      <div class="card-desc">Perifollicular/peribulbar dense lymphocytic infiltrate resembling a swarm of bees around the hair bulb.</div>
+    </div>
+    <div class="card" data-text="fried egg mast cells mastocytosis oval centrally nucleus">
+      <div class="cat-tag" style="background:rgba(227,179,65,0.15);color:#e3b341">Inflammatory</div>
+      <div class="card-title">Fried Egg Appearance</div>
+      <div class="card-disease">🔬 Mast Cells in Mastocytosis; Atypical Nevi</div>
+      <div class="card-desc">Oval cells with centrally located dark round nucleus and clear cytoplasm halo — like a fried egg. Mast cells in urticaria pigmentosa.</div>
+    </div>
+    <div class="card" data-text="storiform pinwheel dermatofibrosarcoma protuberans DFSP dermatofibroma spindle cells">
+      <div class="cat-tag" style="background:rgba(163,113,247,0.15);color:#a371f7">Tumors</div>
+      <div class="card-title">Storiform / Pinwheel Pattern</div>
+      <div class="card-disease">🔬 DFSP, Dermatofibroma, AFX, MFH</div>
+      <div class="card-desc">Interwoven bundles of spindle cells arranged in a whorled/pinwheel or cartwheel pattern radiating from a central point.</div>
+    </div>
+    <div class="card" data-text="jigsaw puzzle cylindroma eccrine spiradenoma basaloid islands">
+      <div class="cat-tag" style="background:rgba(163,113,247,0.15);color:#a371f7">Tumors</div>
+      <div class="card-title">Jigsaw Puzzle Pattern</div>
+      <div class="card-disease">🔬 Cylindroma, Eccrine Spiradenoma</div>
+      <div class="card-desc">Irregularly shaped islands of basaloid cells molding tightly together like jigsaw puzzle pieces, surrounded by a hyaline membrane.</div>
+    </div>
+    <div class="card" data-text="cannon ball tufted angioma pseudo kaposi clusters lobules dermis angiomatous">
+      <div class="cat-tag" style="background:rgba(240,136,62,0.15);color:#f0883e">Vascular</div>
+      <div class="card-title">Cannon Ball Pattern</div>
+      <div class="card-disease">🔬 Acquired Tufted Angioma, Pseudo-Kaposi's Sarcoma</div>
+      <div class="card-desc">Clusters of angiomatous tufts and lobules scattered throughout the dermis like cannonballs.</div>
+    </div>
+    <div class="card" data-text="sieve like kaposi sarcoma plaque stage spindle cells slit like vascular spaces">
+      <div class="cat-tag" style="background:rgba(240,136,62,0.15);color:#f0883e">Vascular</div>
+      <div class="card-title">Sieve-Like Pattern</div>
+      <div class="card-disease">🔬 Kaposi Sarcoma (Plaque Stage)</div>
+      <div class="card-desc">Spindle cells arranged in fascicles with slit-like vascular spaces creating a sieve or mesh appearance.</div>
+    </div>
+    <div class="card" data-text="promontory sign kaposi sarcoma angiosarcoma small vessel protruding abnormal vascular space">
+      <div class="cat-tag" style="background:rgba(240,136,62,0.15);color:#f0883e">Vascular</div>
+      <div class="card-title">Promontory Sign</div>
+      <div class="card-disease">🔬 Kaposi Sarcoma (Patch/Plaque), Angiosarcoma</div>
+      <div class="card-desc">Small vessel protruding into an abnormal vascular space like a promontory or peninsula into water.</div>
+    </div>
+    <div class="card" data-text="claw clutching ball lichen nitidus juvenile xanthogranuloma granulomatous rete pegs">
+      <div class="cat-tag" style="background:rgba(255,123,114,0.15);color:#ff7b72">Granulomatous</div>
+      <div class="card-title">Claw Clutching Ball</div>
+      <div class="card-alt">Ball and Claw Configuration</div>
+      <div class="card-disease">🔬 Lichen Nitidus, Juvenile Xanthogranuloma</div>
+      <div class="card-desc">Well-circumscribed granulomatous infiltrate in dermis enclosed by elongated rete pegs on both sides — rete pegs clutch it like claws.</div>
+    </div>
+    <div class="card" data-text="antler stag horn dowling degos haber galli epidermis melanocytic hyperplasia digitate">
+      <div class="cat-tag" style="background:rgba(88,166,255,0.15);color:#58a6ff">Epidermal</div>
+      <div class="card-title">Antler / Stag Horn Pattern</div>
+      <div class="card-disease">🔬 Dowling-Degos Disease, Haber's Syndrome, Galli-Galli Disease</div>
+      <div class="card-desc">Delicate digitate downgrowth of the epidermis with melanocytic hyperplasia at the tips of the projections.</div>
+    </div>
+    <div class="card" data-text="festooned papillae porphyria cutanea tarda PCT blister cavity dermal papillae protruding">
+      <div class="cat-tag" style="background:rgba(255,123,114,0.15);color:#ff7b72">Bullous</div>
+      <div class="card-title">Festooned Papillae</div>
+      <div class="card-disease">🔬 Porphyria Cutanea Tarda (PCT)</div>
+      <div class="card-desc">Dermal papillae protruding upward into the blister cavity — festoon-like undulation of the cavity floor.</div>
+    </div>
+    <div class="card" data-text="mariner pilot wheel mickey mouse paracoccidioidomycosis multiple buds mother yeast">
+      <div class="cat-tag" style="background:rgba(63,185,80,0.15);color:#3fb950">Infectious</div>
+      <div class="card-title">Mariner's Pilot Wheel / Mickey Mouse</div>
+      <div class="card-disease">🔬 Paracoccidioidomycosis</div>
+      <div class="card-desc">Multiple buds surrounding the whole surface of the mother yeast cell — like a ship's wheel or Mickey Mouse ears.</div>
+    </div>
+    <div class="card" data-text="owl eye verruca plana molluscum Reed-Sternberg hodgkin lymphoma vacuolization nuclei">
+      <div class="cat-tag" style="background:rgba(227,179,65,0.15);color:#e3b341">Viral/Lymphoma</div>
+      <div class="card-title">Owl's Eye Appearance</div>
+      <div class="card-disease">🔬 Verruca Plana (HPV), Reed-Sternberg Cells (Hodgkin's)</div>
+      <div class="card-desc">Diffuse vacuolization with nuclei lying at center of cells — looks like owl eyes. In Hodgkin's: large bilobed nucleus with prominent nucleoli.</div>
+    </div>
+    <div class="card" data-text="clock face cart wheel plasma cells eccentrically nucleus chromatin blocks multiple myeloma">
+      <div class="cat-tag" style="background:rgba(163,113,247,0.15);color:#a371f7">Cellular</div>
+      <div class="card-title">Clock Face / Cart Wheel</div>
+      <div class="card-disease">🔬 Plasma Cells (Multiple Myeloma, Plasmacytoma)</div>
+      <div class="card-desc">Eccentrically placed nucleus with chromatin arranged in pyramidal/radial blocks resembling a clock face or wagon wheel.</div>
+    </div>
+    <div class="card" data-text="coat sleeve syphilis erythema annulare centrifugum perivascular lymphocytic plasmacytic">
+      <div class="cat-tag" style="background:rgba(63,185,80,0.15);color:#3fb950">Infectious</div>
+      <div class="card-title">Coat Sleeve Pattern</div>
+      <div class="card-disease">🔬 Primary/Secondary Syphilis, Erythema Annulare Centrifugum</div>
+      <div class="card-desc">Dense perivascular lymphocytic and plasmacytic infiltrate hugging blood vessels like a coat sleeve.</div>
+    </div>
+    <div class="card" data-text="busy dermis granuloma annulare histiocytoma vasculitis Sweet Kaposi mastocytosis interstitial">
+      <div class="cat-tag" style="background:rgba(255,123,114,0.15);color:#ff7b72">Inflammatory</div>
+      <div class="card-title">Busy Dermis</div>
+      <div class="card-disease">🔬 Granuloma Annulare, Vasculitis, Sweet's Syndrome, Kaposi Sarcoma, Mastocytosis</div>
+      <div class="card-desc">Hypercellular dermis with inflammatory infiltrate in an interstitial pattern rather than strictly perivascular.</div>
+    </div>
+    <div class="card" data-text="chicken wire fish net pemphigus vulgaris DIF immunofluorescence IgG C3 myxoid liposarcoma">
+      <div class="cat-tag" style="background:rgba(255,123,114,0.15);color:#ff7b72">Bullous/IF</div>
+      <div class="card-title">Chicken Wire / Fish Net Pattern</div>
+      <div class="card-disease">🔬 Pemphigus Vulgaris (DIF), Myxoid Liposarcoma</div>
+      <div class="card-desc">Intercellular IgG and C3 deposition in a net-like pattern on direct immunofluorescence ("chicken wire fence").</div>
+    </div>
+    <div class="card" data-text="picket fence dermatitis herpetiformis DIF granular IgA dermoepidermal junction">
+      <div class="cat-tag" style="background:rgba(255,123,114,0.15);color:#ff7b72">Bullous/IF</div>
+      <div class="card-title">Picket Fence Pattern</div>
+      <div class="card-disease">🔬 Dermatitis Herpetiformis (DIF)</div>
+      <div class="card-desc">Granular pattern of IgA deposits at the tips of dermal papillae on direct immunofluorescence.</div>
+    </div>
+    <div class="card" data-text="swiss cheese paraffinoma sclerosing lipogranuloma oil injection multiple cavities fibrosis">
+      <div class="cat-tag" style="background:rgba(88,166,255,0.15);color:#58a6ff">Granulomatous</div>
+      <div class="card-title">Swiss Cheese Pattern</div>
+      <div class="card-disease">🔬 Paraffinoma (Sclerosing Lipogranuloma)</div>
+      <div class="card-desc">Numerous ovoid or round cavities where injected paraffin resided, surrounded by prominent fibrosis — like holes in Swiss cheese.</div>
+    </div>
+    <div class="card" data-text="tadpole comma syringoma desmoplastic trichoepithelioma sclerosing BCC epithelial nests">
+      <div class="cat-tag" style="background:rgba(163,113,247,0.15);color:#a371f7">Tumors</div>
+      <div class="card-title">Tadpole / Comma-Shaped Pattern</div>
+      <div class="card-disease">🔬 Syringoma, Desmoplastic Trichoepithelioma, Sclerosing BCC</div>
+      <div class="card-desc">Epithelial nests or cords assuming comma or tadpole morphology within a fibrous/sclerotic stroma.</div>
+    </div>
+    <div class="card" data-text="hobnail matchstick retiform hemangioendothelioma angiolymphoid hyperplasia endothelial cells apical nuclei">
+      <div class="cat-tag" style="background:rgba(240,136,62,0.15);color:#f0883e">Vascular</div>
+      <div class="card-title">Hobnail / Matchstick Cells</div>
+      <div class="card-disease">🔬 Retiform Hemangioendothelioma, Angiolymphoid Hyperplasia</div>
+      <div class="card-desc">Endothelial cells with prominent apical nuclei protruding into vascular lumen like hobnails or matchstick heads.</div>
+    </div>
+    <div class="card" data-text="ravelled wool pseudoxanthoma elasticum PXE fragmented wavy clumped elastic fibers">
+      <div class="cat-tag" style="background:rgba(88,166,255,0.15);color:#58a6ff">Connective Tissue</div>
+      <div class="card-title">Ravelled Wool Appearance</div>
+      <div class="card-disease">🔬 Pseudoxanthoma Elasticum (PXE)</div>
+      <div class="card-desc">Small, fragmented, wavy, and clumped eosinophilic elastic fibers in the mid-dermis resembling unravelled wool.</div>
+    </div>
+    <div class="card" data-text="windblown bowen bowenoid papulosis crowded haphazard neoplastic cells polarity loss SCC in situ">
+      <div class="cat-tag" style="background:rgba(255,123,114,0.15);color:#ff7b72">Tumors</div>
+      <div class="card-title">Windblown Pattern</div>
+      <div class="card-disease">🔬 Bowen's Disease, Bowenoid Papulosis</div>
+      <div class="card-desc">Enlarged, crowded, haphazardly arranged neoplastic cells with loss of polarity — cells blown in random directions like leaves in wind.</div>
+    </div>
+    <div class="card" data-text="tissue culture nodular fasciitis plump fibroblasts myxoid stroma haphazard vascular">
+      <div class="cat-tag" style="background:rgba(163,113,247,0.15);color:#a371f7">Reactive</div>
+      <div class="card-title">Tissue Culture-Like Pattern</div>
+      <div class="card-disease">🔬 Nodular Fasciitis</div>
+      <div class="card-desc">Plump fibroblasts growing haphazardly in a vascular, myxoid stroma — resembles cells growing in culture.</div>
+    </div>
+    <div class="card" data-text="camel foot psoriasis regular acanthosis rete pegs plunge dermis">
+      <div class="cat-tag" style="background:rgba(240,136,62,0.15);color:#f0883e">Epidermal</div>
+      <div class="card-title">Camel Foot Pattern</div>
+      <div class="card-disease">🔬 Plaque-Type Psoriasis</div>
+      <div class="card-desc">Regular acanthosis with elongated rete pegs that "take a plunge" in the dermis, mimicking a camel's foot shape.</div>
+    </div>
+    <div class="card" data-text="trilayered striped lichen sclerosus soft chancre chancroid three zones atrophy edema sclerosis">
+      <div class="cat-tag" style="background:rgba(88,166,255,0.15);color:#58a6ff">Inflammatory</div>
+      <div class="card-title">Trilayered / Striped Pattern</div>
+      <div class="card-disease">🔬 Lichen Sclerosus, Chancroid</div>
+      <div class="card-desc">Three distinct zones: (1) epidermal atrophy, (2) subepidermal homogenous edema/collagen, (3) lower inflammatory infiltrate.</div>
+    </div>
+    <div class="card" data-text="cribriform trichoepithelioma BCC glomus tumor horn cysts basaloid nests fibroblastic stroma">
+      <div class="cat-tag" style="background:rgba(163,113,247,0.15);color:#a371f7">Tumors</div>
+      <div class="card-title">Cribriform Pattern</div>
+      <div class="card-disease">🔬 Trichoepithelioma, BCC, Glomus Tumor</div>
+      <div class="card-desc">Horn cysts and basaloid epithelial nests arranged in a sieve-like (cribriform) pattern within fibroblastic stroma.</div>
+    </div>
+    <div class="card" data-text="box shaped squared off morphea lichen sclerosus scleredema collagen sclerosis biopsy">
+      <div class="cat-tag" style="background:rgba(88,166,255,0.15);color:#58a6ff">Connective Tissue</div>
+      <div class="card-title">Box-Shaped / Squared-Off Pattern</div>
+      <div class="card-disease">🔬 Morphea, Morphea-LS Overlap, Scleredema</div>
+      <div class="card-desc">Biopsy shows squared edges due to marked collagen sclerosis replacing normal fatty tissue at deep margins.</div>
+    </div>
+    <div class="card" data-text="flag sign actinic keratosis histopathology alternating orthokeratosis parakeratosis">
+      <div class="cat-tag" style="background:rgba(255,123,114,0.15);color:#ff7b72">Epidermal</div>
+      <div class="card-title">Flag Sign (Histopathological)</div>
+      <div class="card-disease">🔬 Actinic Keratosis, Arsenical Keratosis</div>
+      <div class="card-desc">Alternating columns of orthokeratosis and parakeratosis in the stratum corneum — resembles a flag with alternating stripes.</div>
+    </div>
+    <div class="card" data-text="caterpillar bodies porphyria cutanea tarda PCT laminated eosinophilic material basement membrane">
+      <div class="cat-tag" style="background:rgba(255,123,114,0.15);color:#ff7b72">Bullous</div>
+      <div class="card-title">Caterpillar Bodies</div>
+      <div class="card-disease">🔬 Porphyria Cutanea Tarda, Epidermolysis Bullosa</div>
+      <div class="card-desc">Laminated, eosinophilic, PAS-positive material seen in the roof of blisters — looks like a caterpillar segment.</div>
+    </div>
+    <div class="card" data-text="toy soldier mycosis fungoides CTCL epidermotropism neoplastic lymphocytes linear aggregation DEJ">
+      <div class="cat-tag" style="background:rgba(255,123,114,0.15);color:#ff7b72">Lymphoma</div>
+      <div class="card-title">Toy Soldier (Epidermotropism)</div>
+      <div class="card-disease">🔬 Mycosis Fungoides (CTCL)</div>
+      <div class="card-desc">Linear aggregation of neoplastic lymphocytes along the dermoepidermal junction resembling soldiers standing in a line.</div>
+    </div>
+    <div class="card" data-text="Pautrier microabscess mycosis fungoides CTCL intraepidermal collection atypical lymphocytes">
+      <div class="cat-tag" style="background:rgba(255,123,114,0.15);color:#ff7b72">Lymphoma</div>
+      <div class="card-title">Pautrier Microabscesses</div>
+      <div class="card-disease">🔬 Mycosis Fungoides (CTCL)</div>
+      <div class="card-desc">Intraepidermal collections of atypical T-lymphocytes within vacuolated keratinocytes — hallmark of epidermotropism.</div>
+    </div>
+  </div>
+  <div id="noResults" class="hidden no-results">No patterns found matching your search.</div>
+</div>
+<script>
+  function filterCards() {
+    const q = document.getElementById('searchBox').value.toLowerCase();
+    const cards = document.querySelectorAll('.cards .card');
+    let count = 0;
+    cards.forEach(card => {
+      const text = (card.innerText + card.getAttribute('data-text')).toLowerCase();
+      if (!q || text.includes(q)) { card.classList.remove('hidden'); count++; }
+      else { card.classList.add('hidden'); }
+    });
+    document.getElementById('countBar').textContent = 'Showing ' + count + ' patterns';
+    document.getElementById('noResults').classList.toggle('hidden', count > 0);
+  }
+</script>
+</body>
+</html>

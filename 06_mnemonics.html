@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mnemonics – Dermatology PG Quiz</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',Arial,sans-serif; background:#0d1117; color:#e6edf3; }
+  .header { background:linear-gradient(135deg,#1a1e2d,#0d0f1a); padding:30px 40px; border-bottom:1px solid #30363d; }
+  .back { color:#79c0ff; text-decoration:none; font-size:0.9em; margin-bottom:8px; display:block; }
+  .header h1 { font-size:1.8em; font-weight:800; color:#79c0ff; }
+  .header p { color:#8b949e; font-size:0.95em; }
+  .controls { padding:20px 40px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; background:#161b22; border-bottom:1px solid #21262d; }
+  .search { flex:1; min-width:250px; padding:10px 16px; background:#0d1117; border:1px solid #30363d; border-radius:8px; color:#e6edf3; font-size:0.95em; outline:none; }
+  .search:focus { border-color:#79c0ff; }
+  .container { padding:20px 40px; max-width:1200px; margin:0 auto; }
+  .tip-box { background:#1c2128; border:1px solid #79c0ff33; border-left:4px solid #79c0ff; border-radius:8px; padding:14px 18px; margin-bottom:20px; font-size:0.88em; color:#8b949e; }
+  .mnem-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(350px, 1fr)); gap:16px; }
+  .mnem-card { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:20px; transition:all 0.2s; }
+  .mnem-card:hover { border-color:#79c0ff; transform:translateY(-2px); }
+  .mnem-abbr { font-size:1.5em; font-weight:900; color:#79c0ff; font-family:monospace; letter-spacing:2px; margin-bottom:6px; }
+  .mnem-topic { font-size:0.85em; font-weight:700; color:#e3b341; margin-bottom:12px; }
+  .mnem-letters { list-style:none; margin-bottom:10px; }
+  .mnem-letters li { padding:3px 0; font-size:0.88em; color:#c9d1d9; }
+  .mnem-letters li strong { color:#79c0ff; font-family:monospace; font-size:1.1em; margin-right:6px; }
+  .mnem-note { font-size:0.8em; color:#8b949e; border-top:1px solid #21262d; padding-top:8px; margin-top:8px; }
+  .hidden { display:none; }
+  .count-bar { color:#8b949e; font-size:0.85em; margin-bottom:16px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="index.html" class="back">← Back to Index</a>
+  <h1>🧠 Dermatology Mnemonics & Memory Aids</h1>
+  <p>High-yield mnemonics for PG dermatology exams — differentials, symptoms, genetics, and more</p>
+</div>
+<div class="controls">
+  <input type="text" class="search" id="searchBox" placeholder="Search mnemonic or topic..." oninput="filterCards()">
+</div>
+<div class="container">
+  <div class="tip-box">💡 <strong>Strategy:</strong> Don't just memorize the letter — understand what condition each element represents. Focus on ABCDEs (melanoma), 6Ps of LP, ROSES of Behçet's, and POEMS expansion as these appear most in exam MCQs.</div>
+  <div class="count-bar" id="countBar">Showing all mnemonics</div>
+  <div class="mnem-grid" id="mnemGrid">
+    <div class="mnem-card" data-text="ABCDEs melanoma warning signs asymmetry border color diameter evolving">
+      <div class="mnem-abbr">ABCDEs</div>
+      <div class="mnem-topic">📌 Melanoma Warning Signs</div>
+      <ul class="mnem-letters">
+        <li><strong>A</strong> Asymmetry</li>
+        <li><strong>B</strong> Border irregularity</li>
+        <li><strong>C</strong> Color variation (multiple colors)</li>
+        <li><strong>D</strong> Diameter >6mm</li>
+        <li><strong>E</strong> Evolving (change over time)</li>
+      </ul>
+      <div class="mnem-note">⚡ 'E' = most important — any change warrants evaluation</div>
+    </div>
+    <div class="mnem-card" data-text="6Ps lichen planus purple polygonal planar papules plaques pruritic">
+      <div class="mnem-abbr">6 P's</div>
+      <div class="mnem-topic">📌 Lichen Planus Features</div>
+      <ul class="mnem-letters">
+        <li><strong>P</strong> Purple (violaceous)</li>
+        <li><strong>P</strong> Polygonal</li>
+        <li><strong>P</strong> Planar (flat-topped)</li>
+        <li><strong>P</strong> Papules</li>
+        <li><strong>P</strong> Plaques</li>
+        <li><strong>P</strong> Pruritic</li>
+      </ul>
+      <div class="mnem-note">⚡ + Wickham's striae; 4th PP joint most common site</div>
+    </div>
+    <div class="mnem-card" data-text="ROSES Behcet disease symptoms recurrent genital oral skin eye pathergy">
+      <div class="mnem-abbr">ROSE Path</div>
+      <div class="mnem-topic">📌 Behçet's Disease Features</div>
+      <ul class="mnem-letters">
+        <li><strong>R</strong> Recurrent genital ulceration</li>
+        <li><strong>O</strong> Oral ulceration (aphthous)</li>
+        <li><strong>S</strong> Skin lesions (EN, pustules)</li>
+        <li><strong>E</strong> Eye lesions (uveitis)</li>
+        <li><strong>Path</strong> Pathergy test positive</li>
+      </ul>
+      <div class="mnem-note">⚡ HLA-B51; most common in Silk Road countries; Turkey</div>
+    </div>
+    <div class="mnem-card" data-text="POEMS polyneuropathy organomegaly endocrinopathy M protein skin">
+      <div class="mnem-abbr">POEMS</div>
+      <div class="mnem-topic">📌 POEMS Syndrome</div>
+      <ul class="mnem-letters">
+        <li><strong>P</strong> Polyneuropathy</li>
+        <li><strong>O</strong> Organomegaly</li>
+        <li><strong>E</strong> Endocrinopathy</li>
+        <li><strong>M</strong> M-protein (monoclonal)</li>
+        <li><strong>S</strong> Skin changes (hypertrichosis, pigmentation, hemangiomas, white nails)</li>
+      </ul>
+      <div class="mnem-note">⚡ VEGF elevated; plasma cell dyscrasia; Crow-Fukase</div>
+    </div>
+    <div class="mnem-card" data-text="LEOPARD syndrome lentigines ECG conduction ocular hypertelorism pulmonary stenosis genitalia retardation deafness">
+      <div class="mnem-abbr">LEOPARD</div>
+      <div class="mnem-topic">📌 LEOPARD Syndrome</div>
+      <ul class="mnem-letters">
+        <li><strong>L</strong> Lentigines (multiple)</li>
+        <li><strong>E</strong> ECG conduction defects</li>
+        <li><strong>O</strong> Ocular hypertelorism</li>
+        <li><strong>P</strong> Pulmonary stenosis</li>
+        <li><strong>A</strong> Abnormal genitalia</li>
+        <li><strong>R</strong> Retardation of growth</li>
+        <li><strong>D</strong> Deafness (sensorineural)</li>
+      </ul>
+      <div class="mnem-note">⚡ PTPN11/RAF1 mutation; AD; Noonan-like</div>
+    </div>
+    <div class="mnem-card" data-text="CREST scleroderma calcinosis raynaud esophageal sclerodactyly telangiectasia limited systemic sclerosis anti-centromere">
+      <div class="mnem-abbr">CREST</div>
+      <div class="mnem-topic">📌 Limited Systemic Sclerosis</div>
+      <ul class="mnem-letters">
+        <li><strong>C</strong> Calcinosis cutis</li>
+        <li><strong>R</strong> Raynaud's phenomenon</li>
+        <li><strong>E</strong> Esophageal dysmotility</li>
+        <li><strong>S</strong> Sclerodactyly</li>
+        <li><strong>T</strong> Telangiectasia</li>
+      </ul>
+      <div class="mnem-note">⚡ Anti-centromere antibody; high risk of pulmonary HTN</div>
+    </div>
+    <div class="mnem-card" data-text="5Ls 5Ps papulosquamous differential lupus lichen planus simplex lues syphilis psoriasis pityriasis rosea pleva parapsoriasis PRP">
+      <div class="mnem-abbr">5L's + 5P's</div>
+      <div class="mnem-topic">📌 Papulosquamous Eruption DDx</div>
+      <ul class="mnem-letters">
+        <li><strong>L</strong> Lupus erythematosus</li>
+        <li><strong>L</strong> Lichen planus</li>
+        <li><strong>L</strong> Lichen simplex chronicus</li>
+        <li><strong>L</strong> Lichen nitidus</li>
+        <li><strong>L</strong> Lues (secondary syphilis)</li>
+        <li><strong>P</strong> Psoriasis</li>
+        <li><strong>P</strong> Pityriasis rosea</li>
+        <li><strong>P</strong> Pityriasis lichenoides (PLEVA/PLC)</li>
+        <li><strong>P</strong> Parapsoriasis</li>
+        <li><strong>P</strong> Pityriasis rubra pilaris</li>
+      </ul>
+      <div class="mnem-note">⚡ Classic differential list for scaly papular eruptions</div>
+    </div>
+    <div class="mnem-card" data-text="RED MAN exfoliative dermatitis erythroderma radiation eczema drugs malignancy autoimmune no cause">
+      <div class="mnem-abbr">RED MAN</div>
+      <div class="mnem-topic">📌 Exfoliative Dermatitis / Erythroderma Causes</div>
+      <ul class="mnem-letters">
+        <li><strong>R</strong> Radiation</li>
+        <li><strong>E</strong> Eczema (atopic, contact)</li>
+        <li><strong>D</strong> Drugs</li>
+        <li><strong>M</strong> Malignancy (CTCL, Hodgkin's)</li>
+        <li><strong>A</strong> Autoimmune (psoriasis, PRP)</li>
+        <li><strong>N</strong> No cause (idiopathic ~25%)</li>
+      </ul>
+      <div class="mnem-note">⚡ Psoriasis most common in adults; eczema in children</div>
+    </div>
+    <div class="mnem-card" data-text="PATCH white skin hypopigmented pityriasis alba age tinea tuberous congenital hansen leprosy">
+      <div class="mnem-abbr">PATCH</div>
+      <div class="mnem-topic">📌 White/Hypopigmented Skin Patch DDx</div>
+      <ul class="mnem-letters">
+        <li><strong>P</strong> Pityriasis alba</li>
+        <li><strong>A</strong> Age-related (idiopathic guttate hypomelanosis)</li>
+        <li><strong>T</strong> Tinea versicolor / Tuberous sclerosis (ash-leaf)</li>
+        <li><strong>C</strong> Congenital (nevus depigmentosus, Waardenburg)</li>
+        <li><strong>H</strong> Hansen's disease (leprosy)</li>
+      </ul>
+      <div class="mnem-note">⚡ Don't forget vitiligo! (depigmented, not just hypopigmented)</div>
+    </div>
+    <div class="mnem-card" data-text="BENGAL DOCS painful cutaneous nodule blue rubber eccrine neurilemmoma glomus angiolipoma leiomyoma dercum osler calcinosis sweet">
+      <div class="mnem-abbr">BENGAL DOCS</div>
+      <div class="mnem-topic">📌 Painful Cutaneous Nodule DDx</div>
+      <ul class="mnem-letters">
+        <li><strong>B</strong> Blue rubber bleb nevus</li>
+        <li><strong>E</strong> Eccrine spiradenoma</li>
+        <li><strong>N</strong> Neurilemmoma</li>
+        <li><strong>G</strong> Glomus tumor</li>
+        <li><strong>A</strong> Angiolipoma</li>
+        <li><strong>L</strong> Leiomyoma</li>
+        <li><strong>D</strong> Dercum's disease (adiposis dolorosa)</li>
+        <li><strong>O</strong> Osler's node</li>
+        <li><strong>C</strong> Calcinosis cutis</li>
+        <li><strong>S</strong> Sweet's syndrome</li>
+      </ul>
+      <div class="mnem-note">⚡ Love's sign = glomus tumor (point tenderness)</div>
+    </div>
+    <div class="mnem-card" data-text="PLAID subepidermal bullous pemphigoid lupus acquista IgA linear dermatitis herpetiformis">
+      <div class="mnem-abbr">PLAID</div>
+      <div class="mnem-topic">📌 Subepidermal Bullous Diseases</div>
+      <ul class="mnem-letters">
+        <li><strong>P</strong> Pemphigoid (BP, MMP, PG)</li>
+        <li><strong>L</strong> Lupus (bullous LE)</li>
+        <li><strong>A</strong> Acquisita (EBA - Epidermolysis Bullosa Acquisita)</li>
+        <li><strong>I</strong> IgA linear bullous dermatosis</li>
+        <li><strong>D</strong> Dermatitis Herpetiformis</li>
+      </ul>
+      <div class="mnem-note">⚡ All subepidermal; compare with intraepidermal (pemphigus group)</div>
+    </div>
+    <div class="mnem-card" data-text="SLAM spindled cells sarcoma differential spindle SCC leiomyosarcoma atypical fibroxanthoma melanoma">
+      <div class="mnem-abbr">SLAM</div>
+      <div class="mnem-topic">📌 Spindled Cell Tumor DDx</div>
+      <ul class="mnem-letters">
+        <li><strong>S</strong> Spindle cell SCC</li>
+        <li><strong>L</strong> Leiomyosarcoma</li>
+        <li><strong>A</strong> Atypical Fibroxanthoma (AFX)</li>
+        <li><strong>M</strong> Melanoma (spindle cell)</li>
+      </ul>
+      <div class="mnem-note">⚡ IHC needed for distinction: CK (SCC), desmin (LMS), S100/SOX10 (melanoma)</div>
+    </div>
+    <div class="mnem-card" data-text="SPARED generalized hyperpigmentation causes pregnancy addison renal excess iron drugs">
+      <div class="mnem-abbr">SPARED</div>
+      <div class="mnem-topic">📌 Generalized Hyperpigmentation Causes</div>
+      <ul class="mnem-letters">
+        <li><strong>S</strong> Sun exposure (chronic)</li>
+        <li><strong>P</strong> Pregnancy (melasma)</li>
+        <li><strong>A</strong> Addison's disease</li>
+        <li><strong>R</strong> Renal failure (CKD)</li>
+        <li><strong>E</strong> Excess iron (hemochromatosis)</li>
+        <li><strong>D</strong> Drugs (amiodarone, minocycline, bleomycin)</li>
+      </ul>
+      <div class="mnem-note">⚡ Hemochromatosis = "bronze diabetes" — skin + DM + liver</div>
+    </div>
+    <div class="mnem-card" data-text="Dr McLeap persistent red face dermatomyositis rosacea mastocytosis carcinoid lupus autoimmune polycythemia">
+      <div class="mnem-abbr">Dr. McLeap</div>
+      <div class="mnem-topic">📌 Persistent Red Face DDx</div>
+      <ul class="mnem-letters">
+        <li><strong>D</strong>ermatomyositis</li>
+        <li><strong>r</strong>osacea</li>
+        <li><strong>M</strong>astocytosis (urticaria pigmentosa)</li>
+        <li><strong>c</strong>arcinoid syndrome</li>
+        <li><strong>L</strong>upus erythematosus</li>
+        <li><strong>e</strong>nzyme deficiency (pellagra/niacin)</li>
+        <li><strong>a</strong>utoimmune (dermatomyositis)</li>
+        <li><strong>p</strong>olycythemia vera</li>
+      </ul>
+      <div class="mnem-note">⚡ Carcinoid: episodic flushing + diarrhea; 5-HIAA elevated</div>
+    </div>
+    <div class="mnem-card" data-text="CLIGSB epidermis layers corneum lucidum granulosum spinosum basalis from outside in">
+      <div class="mnem-abbr">CLIGSB</div>
+      <div class="mnem-topic">📌 Layers of Epidermis (Outside to Inside)</div>
+      <ul class="mnem-letters">
+        <li><strong>C</strong> Corneum (stratum corneum)</li>
+        <li><strong>L</strong> Lucidum (only in thick skin)</li>
+        <li><strong>I</strong> Granulosum (stratum granulosum)</li>
+        <li><strong>G</strong> Spinosum (stratum spinosum)</li>
+        <li><strong>S</strong> Basalis (stratum basale)</li>
+        <li><strong>B</strong> Basement membrane</li>
+      </ul>
+      <div class="mnem-note">⚡ Come Let's Get Sun Burned — alternate mnemonic</div>
+    </div>
+    <div class="mnem-card" data-text="HAPPIED spongiotic herpes gestationis arthropod bite pemphigus pemphigoid incontinentia pigmenti erythema toxicum drug eosinophils">
+      <div class="mnem-abbr">HAPPIED</div>
+      <div class="mnem-topic">📌 Spongiotic Dermatitis with Epidermal Eosinophils</div>
+      <ul class="mnem-letters">
+        <li><strong>H</strong> Herpes gestationis (pemphigoid gestationis)</li>
+        <li><strong>A</strong> Arthropod bite reaction</li>
+        <li><strong>P</strong> Pemphigus (eosinophilic spongiosis)</li>
+        <li><strong>P</strong> Pemphigoid</li>
+        <li><strong>I</strong> Incontinentia pigmenti (stage 1)</li>
+        <li><strong>E</strong> Erythema toxicum neonatorum</li>
+        <li><strong>D</strong> Drug reaction</li>
+      </ul>
+      <div class="mnem-note">⚡ Key histological pattern for diagnosis</div>
+    </div>
+    <div class="mnem-card" data-text="BATANS phakomatoses disorders neurocutaneous Bloom Albright Tuberous Ataxia Neurofibromatosis Silver-Russell">
+      <div class="mnem-abbr">BATANS</div>
+      <div class="mnem-topic">📌 Syndromes with CALMs (Café-au-Lait)</div>
+      <ul class="mnem-letters">
+        <li><strong>B</strong> Bloom syndrome</li>
+        <li><strong>A</strong> Albright syndrome (McCune-Albright)</li>
+        <li><strong>T</strong> Tuberous sclerosis</li>
+        <li><strong>A</strong> Ataxia telangiectasia</li>
+        <li><strong>N</strong> Neurofibromatosis type 1</li>
+        <li><strong>S</strong> Silver-Russell syndrome</li>
+      </ul>
+      <div class="mnem-note">⚡ NF1: ≥6 CALMs >5mm (pre-pubertal) or >15mm (post-pubertal)</div>
+    </div>
+    <div class="mnem-card" data-text="MAPS Grover transient acantholytic dermatosis men acantholysis pruritic sun-exposed">
+      <div class="mnem-abbr">MAPS</div>
+      <div class="mnem-topic">📌 Grover's Disease / Transient Acantholytic Dermatosis</div>
+      <ul class="mnem-letters">
+        <li><strong>M</strong> Men (predominantly)</li>
+        <li><strong>A</strong> Acantholysis</li>
+        <li><strong>P</strong> Pruritic</li>
+        <li><strong>S</strong> Sun-exposed areas (trunk)</li>
+      </ul>
+      <div class="mnem-note">⚡ Middle-aged+ males; triggered by heat/sweat; self-limiting</div>
+    </div>
+    <div class="mnem-card" data-text="CAGES black eschar differential clostridium aspergillus group B streptococcus ecthyma gangrenosum spider bite">
+      <div class="mnem-abbr">CAGES</div>
+      <div class="mnem-topic">📌 Black Eschar Differential</div>
+      <ul class="mnem-letters">
+        <li><strong>C</strong> Clostridium (gas gangrene)</li>
+        <li><strong>A</strong> Aspergillus</li>
+        <li><strong>G</strong> Group B Streptococcus</li>
+        <li><strong>E</strong> Ecthyma gangrenosum (Pseudomonas)</li>
+        <li><strong>S</strong> Spider bite (brown recluse)</li>
+      </ul>
+      <div class="mnem-note">⚡ Also: anthrax (cutaneous), mucormycosis in immunocompromised</div>
+    </div>
+    <div class="mnem-card" data-text="DID A CAN spongiotic dermatitis dermal eosinophils dermatophytes id reaction drug arthropod contact atopia nummular">
+      <div class="mnem-abbr">DID A CAN</div>
+      <div class="mnem-topic">📌 Spongiotic Dermatitis with Dermal Eosinophils</div>
+      <ul class="mnem-letters">
+        <li><strong>D</strong> Dermatophytes</li>
+        <li><strong>I</strong> Id reaction</li>
+        <li><strong>D</strong> Drug reaction</li>
+        <li><strong>A</strong> Arthropod bite</li>
+        <li><strong>C</strong> Contact dermatitis</li>
+        <li><strong>A</strong> Atopic dermatitis</li>
+        <li><strong>N</strong> Nummular eczema</li>
+      </ul>
+      <div class="mnem-note">⚡ Tissue eosinophilia = think parasites, drugs, atopy</div>
+    </div>
+    <div class="mnem-card" data-text="SCALP ID exfoliative dermatitis erythroderma causes seborrhoeic contact atopic lymphoma psoriasis idiopathic drug">
+      <div class="mnem-abbr">SCALP ID</div>
+      <div class="mnem-topic">📌 Exfoliative Dermatitis Differential</div>
+      <ul class="mnem-letters">
+        <li><strong>S</strong> Seborrhoeic dermatitis</li>
+        <li><strong>C</strong> Contact dermatitis</li>
+        <li><strong>A</strong> Atopic dermatitis</li>
+        <li><strong>L</strong> Lymphoma (CTCL/MF)</li>
+        <li><strong>P</strong> Psoriasis</li>
+        <li><strong>I</strong> Idiopathic (le rouge homme)</li>
+        <li><strong>D</strong> Drugs</li>
+      </ul>
+      <div class="mnem-note">⚡ In adults, psoriasis most common; MF important to exclude</div>
+    </div>
+    <div class="mnem-card" data-text="LEMONS small blue cell tumor differential lymphoma ewing merkel melanoma oat cell neuroblastoma small cell">
+      <div class="mnem-abbr">LEMONS</div>
+      <div class="mnem-topic">📌 Small Blue Cell Tumor DDx</div>
+      <ul class="mnem-letters">
+        <li><strong>L</strong> Lymphoma</li>
+        <li><strong>E</strong> Ewing's sarcoma</li>
+        <li><strong>M</strong> Merkel cell carcinoma / Melanoma</li>
+        <li><strong>O</strong> Oat cell (Small cell lung) carcinoma</li>
+        <li><strong>N</strong> Neuroblastoma</li>
+        <li><strong>S</strong> Small cell carcinoma</li>
+      </ul>
+      <div class="mnem-note">⚡ IHC panel needed; CK20 dot-positive = Merkel cell</div>
+    </div>
+    <div class="mnem-card" data-text="hutchinson triad congenital syphilis interstitial keratitis sensorineural deafness hutchinson teeth">
+      <div class="mnem-abbr">Hutchinson's Triad</div>
+      <div class="mnem-topic">📌 Late Congenital Syphilis</div>
+      <ul class="mnem-letters">
+        <li><strong>1</strong> Interstitial keratitis</li>
+        <li><strong>2</strong> Sensorineural deafness</li>
+        <li><strong>3</strong> Hutchinson's teeth (notched incisors)</li>
+      </ul>
+      <div class="mnem-note">⚡ + Mulberry molars, saddle nose, sabre tibia, higoumenaki sign</div>
+    </div>
+    <div class="mnem-card" data-text="Darier disease clinics DEFECTIVE DNA repair DARIER keratosis follicularis ATP2A2 autosomal dominant">
+      <div class="mnem-abbr">Darier's Rule of 3</div>
+      <div class="mnem-topic">📌 Darier Disease (Keratosis Follicularis)</div>
+      <ul class="mnem-letters">
+        <li><strong>3</strong> Skin: seborrhoeic distribution papules</li>
+        <li><strong>3</strong> Nails: V-shaped notching, red-white bands</li>
+        <li><strong>3</strong> Mucosa: cobblestone plaques</li>
+      </ul>
+      <div class="mnem-note">⚡ ATP2A2 mutation; AD; aggravated by heat/UV; acitretin Tx</div>
+    </div>
+    <div class="mnem-card" data-text="psoriasis variants plaque guttate inverse pustular erythrodermic nail arthritis">
+      <div class="mnem-abbr">Psoriasis Types</div>
+      <div class="mnem-topic">📌 Psoriasis Variants</div>
+      <ul class="mnem-letters">
+        <li><strong>1</strong> Plaque (most common, 90%)</li>
+        <li><strong>2</strong> Guttate (post-streptococcal)</li>
+        <li><strong>3</strong> Inverse/Flexural</li>
+        <li><strong>4</strong> Pustular: GPP (von Zumbusch) / PPP (palmoplantar)</li>
+        <li><strong>5</strong> Erythrodermic</li>
+        <li><strong>6</strong> Nail psoriasis (oil spot, pitting, onycholysis)</li>
+        <li><strong>7</strong> Psoriatic arthritis (PsA)</li>
+      </ul>
+      <div class="mnem-note">⚡ PASI 75 = standard treatment response benchmark</div>
+    </div>
+  </div>
+  <div id="noResults" class="hidden" style="text-align:center;padding:60px;color:#8b949e;">No mnemonics found matching your search.</div>
+</div>
+<script>
+  function filterCards() {
+    const q = document.getElementById('searchBox').value.toLowerCase();
+    const cards = document.querySelectorAll('#mnemGrid .mnem-card');
+    let count = 0;
+    cards.forEach(card => {
+      const text = (card.innerText + card.getAttribute('data-text')).toLowerCase();
+      if (!q || text.includes(q)) { card.classList.remove('hidden'); count++; }
+      else { card.classList.add('hidden'); }
+    });
+    document.getElementById('countBar').textContent = 'Showing ' + count + ' mnemonics';
+    document.getElementById('noResults').classList.toggle('hidden', count > 0);
+  }
+</script>
+</body>
+</html>

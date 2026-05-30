@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food, Fruit & Animal Eponyms – Dermatology PG Quiz</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',Arial,sans-serif; background:#0d1117; color:#e6edf3; }
+  .header { background:linear-gradient(135deg,#2d2a1a,#1a1a0d); padding:30px 40px; border-bottom:1px solid #30363d; }
+  .back { color:#e3b341; text-decoration:none; font-size:0.9em; margin-bottom:8px; display:block; }
+  .header h1 { font-size:1.8em; font-weight:800; color:#e3b341; }
+  .header p { color:#8b949e; font-size:0.95em; }
+  .controls { padding:20px 40px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; background:#161b22; border-bottom:1px solid #21262d; }
+  .search { flex:1; min-width:250px; padding:10px 16px; background:#0d1117; border:1px solid #30363d; border-radius:8px; color:#e6edf3; font-size:0.95em; outline:none; }
+  .search:focus { border-color:#e3b341; }
+  .filter-btn { padding:8px 14px; border:1px solid #30363d; border-radius:20px; background:transparent; color:#8b949e; cursor:pointer; font-size:0.82em; transition:all 0.2s; }
+  .filter-btn.active, .filter-btn:hover { background:#9e6a03; border-color:#9e6a03; color:white; }
+  .container { padding:20px 40px; max-width:1400px; margin:0 auto; }
+  .tip-box { background:#1c2128; border:1px solid #e3b34133; border-left:4px solid #e3b341; border-radius:8px; padding:14px 18px; margin-bottom:20px; font-size:0.88em; color:#8b949e; }
+  .count-bar { color:#8b949e; font-size:0.85em; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; background:#161b22; border-radius:10px; overflow:hidden; border:1px solid #30363d; }
+  thead { background:#1c2128; }
+  th { padding:12px 14px; text-align:left; font-size:0.8em; font-weight:700; color:#8b949e; text-transform:uppercase; letter-spacing:0.5px; border-bottom:1px solid #30363d; }
+  td { padding:12px 14px; border-bottom:1px solid #21262d; font-size:0.9em; line-height:1.5; vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#1c2128; }
+  .eponym { font-weight:700; color:#ffd700; }
+  .disease { color:#79c0ff; font-weight:600; }
+  .desc { color:#c9d1d9; }
+  .emoji { font-size:1.3em; }
+  .cat-badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.72em; font-weight:700; }
+  .cat-food { background:rgba(227,179,65,0.15); color:#e3b341; }
+  .cat-animal { background:rgba(63,185,80,0.15); color:#3fb950; }
+  .cat-color { background:rgba(88,166,255,0.15); color:#58a6ff; }
+  .hidden { display:none; }
+  .section-head { font-size:1.3em; font-weight:700; color:#e3b341; margin:30px 0 12px; padding-bottom:8px; border-bottom:2px solid #30363d; }
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="index.html" class="back">← Back to Index</a>
+  <h1>🍓 Food, Fruit & Animal Eponyms in Dermatology</h1>
+  <p>Colorful descriptive terms used in dermatology — frequently tested in PG exams</p>
+</div>
+<div class="controls">
+  <input type="text" class="search" id="searchBox" placeholder="Search eponym, food, animal, or disease..." oninput="filterTable()">
+  <button class="filter-btn active" onclick="filterCat('all', this)">All</button>
+  <button class="filter-btn" onclick="filterCat('food', this)">🍎 Food/Fruit</button>
+  <button class="filter-btn" onclick="filterCat('animal', this)">🐆 Animal</button>
+</div>
+<div class="container">
+  <div class="tip-box">💡 <strong>Top Exam Picks:</strong> Apple jelly nodules (lupus vulgaris), Blueberry muffin baby (congenital rubella), Spaghetti & meatballs (PV/tinea), Strawberry tongue (scarlet fever), Peau d'orange (lymphedema/carcinoma), Leonine facies (leprosy/mycosis fungoides), Café-au-lait macules (NF1), Champagne bottle leg (lipodermatosclerosis), Leonine facies (leprosy), Toad skin (Phrynoderma/Vit A deficiency).</div>
+  <div class="count-bar" id="countBar">Showing all eponyms</div>
+
+  <table id="mainTable">
+    <thead><tr><th>Emoji</th><th>Eponym</th><th>Type</th><th>Associated Disease / Condition</th><th>Description</th></tr></thead>
+    <tbody>
+      <!-- FOOD/FRUIT EPONYMS -->
+      <tr data-cat="food"><td class="emoji">🍎</td><td><span class="eponym">Apple Jelly Nodules</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Lupus Vulgaris (TB), Leishmaniasis, Sarcoidosis</span></td><td class="desc">Yellow-brown translucent macules seen on diascopy (glass slide pressure) — looks like apple jelly</td></tr>
+      <tr data-cat="food"><td class="emoji">🫐</td><td><span class="eponym">Blueberry Muffin Baby</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Congenital Rubella Syndrome, Congenital CMV</span></td><td class="desc">Neonatal purpuric papules/nodules from dermal extramedullary hematopoiesis — looks like blueberries in a muffin</td></tr>
+      <tr data-cat="food"><td class="emoji">☕</td><td><span class="eponym">Café-au-Lait Macules (CALM)</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">NF1 (≥6 CALMs), McCune-Albright, LEOPARD Syndrome</span></td><td class="desc">Light brown (coffee with milk colored) sharply defined patches varying 0.5–50 cm</td></tr>
+      <tr data-cat="food"><td class="emoji">🍊</td><td><span class="eponym">Cayenne Pepper Spots</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Progressive Pigmented Purpuric Dermatoses (Schamberg's)</span></td><td class="desc">Orange-brown pigmentation from hemosiderin deposits in dermis — scattered like cayenne pepper granules</td></tr>
+      <tr data-cat="food"><td class="emoji">🍾</td><td><span class="eponym">Champagne Bottle Leg</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Chronic Lipodermatosclerosis</span></td><td class="desc">Inverted bottle shape — wide thighs, narrow ankles due to subcutaneous fibrosis and woody induration</td></tr>
+      <tr data-cat="food"><td class="emoji">🍒</td><td><span class="eponym">Cherry Angiomas</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Benign Vascular Anomalies (de Morgan spots)</span></td><td class="desc">Ruby red slightly elevated round papules on trunk — increase with age</td></tr>
+      <tr data-cat="food"><td class="emoji">🌽</td><td><span class="eponym">Corn Flake Sign</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Kyrle's Disease, Flegel's Disease</span></td><td class="desc">Keratotic papules 2–3 mm with discrete irregular polygonal margins resembling cornflakes</td></tr>
+      <tr data-cat="food"><td class="emoji">🍩</td><td><span class="eponym">Doughnut Sign</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Scleromyxedema, Follicular Mucinosis</span></td><td class="desc">Central depression surrounded by elevated rim of skin — like a doughnut</td></tr>
+      <tr data-cat="food"><td class="emoji">🍳</td><td><span class="eponym">Fried Egg Appearance</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Atypical (Dysplastic) Nevi</span></td><td class="desc">Central dark elevated area with flat lighter surrounding halo — like a sunny-side-up fried egg</td></tr>
+      <tr data-cat="food"><td class="emoji">🧄</td><td><span class="eponym">Garlic Clove Fibroma</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Acquired Periungual Fibrokeratoma</span></td><td class="desc">Benign fibromas with hyperkeratotic tip and narrow base resembling a garlic clove</td></tr>
+      <tr data-cat="food"><td class="emoji">🍯</td><td><span class="eponym">Honeycomb Atrophy</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Vermiculate Atrophoderma, Pitted Acne Scars</span></td><td class="desc">Reticulate or honeycomb pattern of atrophy on cheeks — pits arranged like honeycomb</td></tr>
+      <tr data-cat="food"><td class="emoji">🍊</td><td><span class="eponym">Milian Citrine Skin</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Chronic Photodamage</span></td><td class="desc">Leathery photoaged skin with a yellow (citrine/lemon) hue</td></tr>
+      <tr data-cat="food"><td class="emoji">🫐</td><td><span class="eponym">Mulberry Molars</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Congenital Syphilis</span></td><td class="desc">First molar with multiple poorly enameled cusps forming mulberry-like surface — Hutchinson's stigmata</td></tr>
+      <tr data-cat="food"><td class="emoji">🍄</td><td><span class="eponym">Mushroom Deformity</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Psoriatic Arthritis</span></td><td class="desc">Osteolysis producing whittling/pencilling of terminal phalanges in a mushroom shape</td></tr>
+      <tr data-cat="food"><td class="emoji">🫒</td><td><span class="eponym">Oil Spot Sign</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Nail Psoriasis</span></td><td class="desc">Nail bed separation in oval area with yellowish-brown translucent hue — looks like oil spill under nail</td></tr>
+      <tr data-cat="food"><td class="emoji">🍊</td><td><span class="eponym">Peau d'Orange</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Breast Carcinoma, Lymphedema, Rosacea, Myxedema</span></td><td class="desc">Orange peel-like skin texture from dermal edema causing follicular tethering — dimpled like orange skin</td></tr>
+      <tr data-cat="food"><td class="emoji">🍷</td><td><span class="eponym">Port Wine Stain</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Nevus Flammeus; Sturge-Weber Syndrome</span></td><td class="desc">Macular telangiectasia present at birth — deep red/purple color like port wine</td></tr>
+      <tr data-cat="food"><td class="emoji">🍓</td><td><span class="eponym">Red Strawberry Tongue</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Scarlet Fever (after desquamation)</span></td><td class="desc">Prominent red papillae visible after white coat desquamates — like a strawberry</td></tr>
+      <tr data-cat="food"><td class="emoji">🐟</td><td><span class="eponym">Salmon Patch</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Nevus Simplex (Stork Bite)</span></td><td class="desc">Pink blanching forehead/nape patch in neonates — salmon colored</td></tr>
+      <tr data-cat="food"><td class="emoji">🧀</td><td><span class="eponym">Salt and Pepper Fundus</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Congenital Syphilis, Retinitis Pigmentosa</span></td><td class="desc">Choroidal scarring and optic atrophy creating speckled fundus appearance</td></tr>
+      <tr data-cat="food"><td class="emoji">🥪</td><td><span class="eponym">Sandwich Sign</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Dermatophytosis (Tinea)</span></td><td class="desc">Fungi sandwiched in horny layer between orthokeratotic and parakeratotic zones on histology</td></tr>
+      <tr data-cat="food"><td class="emoji">🌭</td><td><span class="eponym">Sausage Finger / Toe</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Psoriatic Arthritis, Reactive Arthritis</span></td><td class="desc">Dactylitis — uniform swelling of entire digit from arthritis and tenosynovitis</td></tr>
+      <tr data-cat="food"><td class="emoji">🍝</td><td><span class="eponym">Spaghetti and Meatballs</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Pityriasis Versicolor (Malassezia)</span></td><td class="desc">Short hyphae (spaghetti) and spores (meatballs) on KOH/microscopy — classic appearance</td></tr>
+      <tr data-cat="food"><td class="emoji">🍓</td><td><span class="eponym">Strawberry Gums</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Wegener's Granulomatosis (GPA)</span></td><td class="desc">Hypertrophic gingivitis with strawberry-red granulomatous appearance</td></tr>
+      <tr data-cat="food"><td class="emoji">🍓</td><td><span class="eponym">Strawberry Hemangioma</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Infantile (Juvenile) Hemangioma</span></td><td class="desc">Bright red, raised, lobulated vascular lesion in infants — looks like a strawberry</td></tr>
+      <tr data-cat="food"><td class="emoji">🍅</td><td><span class="eponym">Tomato Catsup Fundus</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Sturge-Weber Syndrome</span></td><td class="desc">Diffuse redness of fundus from choroidal angiomas — deep red like tomato ketchup</td></tr>
+      <tr data-cat="food"><td class="emoji">🍓</td><td><span class="eponym">White Strawberry Tongue</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Scarlet Fever (early)</span></td><td class="desc">White-coated tongue with red papillae showing through early in scarlet fever</td></tr>
+      <tr data-cat="food"><td class="emoji">🫙</td><td><span class="eponym">Bean Bag Cells</span></td><td><span class="cat-badge cat-food">Food</span></td><td><span class="disease">Cytophagic Histiocytic Panniculitis</span></td><td class="desc">Cytophagic histiocytes packed with engulfed blood cells and debris — like bags of beans</td></tr>
+      <!-- ANIMAL EPONYMS -->
+      <tr data-cat="animal"><td class="emoji">🐊</td><td><span class="eponym">Alligator Boy Skin</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Lamellar Ichthyosis</span></td><td class="desc">Plate-like large, dark brown/grey firmly adherent scales resembling alligator skin</td></tr>
+      <tr data-cat="animal"><td class="emoji">🦋</td><td><span class="eponym">Butterfly Rash</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">SLE, Pellagra, Rosacea</span></td><td class="desc">Malar erythema spanning cheeks and nose bridge in butterfly shape, sparing nasolabial folds</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐛</td><td><span class="eponym">Caterpillar Dermatitis</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Toxin-induced dermatitis from caterpillar contact</span></td><td class="desc">Urticarial papules/plaques from caterpillar hairs/spines</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐘</td><td><span class="eponym">Elephantiasis Nostras Verrucosa</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Chronic Lymphedema with Hyperkeratosis</span></td><td class="desc">Massive limb swelling with verrucous cobblestone skin changes resembling elephant skin</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐘</td><td><span class="eponym">Elephantine Psoriasis</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Severe Chronic Plaque Psoriasis</span></td><td class="desc">Persistent thick hyperkeratotic plaques resembling elephant hide</td></tr>
+      <tr data-cat="animal"><td class="emoji">🦁</td><td><span class="eponym">Leonine Facies</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Lepromatous Leprosy, Mycosis Fungoides, Leishmaniasis</span></td><td class="desc">Deeply furrowed, 'lumpy' face with loss of eyebrows and eyelashes resembling a lion</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐆</td><td><span class="eponym">Leopard Skin</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Onchocerciasis ('Lizard' skin variant)</span></td><td class="desc">Depigmented macules on shins giving leopard-spot appearance in late onchocerciasis</td></tr>
+      <tr data-cat="animal"><td class="emoji">🦞</td><td><span class="eponym">Lobster Claw Deformity</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Ectrodactyly-Ectodermal Dysplasia-Clefting (EEC) Syndrome</span></td><td class="desc">Cleft hand/foot with missing central digits resembling lobster claw</td></tr>
+      <tr data-cat="animal"><td class="emoji">🦋</td><td><span class="eponym">Moth-Eaten Alopecia</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Secondary Syphilis</span></td><td class="desc">Patchy non-scarring alopecia with irregular scattered patches — looks like a moth ate the hair</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐾</td><td><span class="eponym">Moth-Eaten Border</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Solar Lentigo</span></td><td class="desc">Scalloped/concave border of solar lentigo on dermoscopy</td></tr>
+      <tr data-cat="animal"><td class="emoji">🦝</td><td><span class="eponym">Raccoon Eyes</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Neonatal LE, Basilar Skull Fracture, Neuroblastoma</span></td><td class="desc">Periorbital ecchymosis/erythema giving raccoon-eye appearance</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐀</td><td><span class="eponym">Rodent Ulcer</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Basal Cell Carcinoma (BCC)</span></td><td class="desc">Classic term for BCC — slowly eroding lesion that gnaws/destroys tissue like a rodent</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐟</td><td><span class="eponym">School of Fish Pattern</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Chancroid (Haemophilus ducreyi)</span></td><td class="desc">Gram stain shows organisms in parallel chains/streams resembling a school of fish</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐌</td><td><span class="eponym">Snail Track Ulcers</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Secondary Syphilis</span></td><td class="desc">Coalesced mucous patches in mouth forming irregular whitish snail-track patterns</td></tr>
+      <tr data-cat="animal"><td class="emoji">🕷</td><td><span class="eponym">Spider Angioma</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Liver Disease, Pregnancy, Normals</span></td><td class="desc">Central arteriole with radiating vessels resembling spider legs — blanches on pressure</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐸</td><td><span class="eponym">Toad Skin</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Phrynoderma (Vitamin A Deficiency)</span></td><td class="desc">Follicular hyperkeratosis with hyperkeratotic plugs resembling a toad's warty skin</td></tr>
+      <tr data-cat="animal"><td class="emoji">🦓</td><td><span class="eponym">Zebra Bodies</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Fabry's Disease (Anderson-Fabry)</span></td><td class="desc">Electron-dense lamellar intracytoplasmic inclusions with alternating light/dark bands like zebra stripes on EM</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐟</td><td><span class="eponym">Fish-like Scales</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Ichthyosis Vulgaris, Lamellar Ichthyosis</span></td><td class="desc">Fine, whitish, plate-like scales resembling fish scales</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐦</td><td><span class="eponym">Bird-like Facies</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Progeria (Hutchinson-Gilford), Werner Syndrome</span></td><td class="desc">Characteristic facial features with beaked nose, proptosis resembling a bird's profile</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐔</td><td><span class="eponym">Chicken Skin</span><br><span style="font-size:0.8em;color:#8b949e">Moroccan Leather</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Pseudoxanthoma Elasticum (PXE)</span></td><td class="desc">Yellowish, cobblestone-patterned skin in flexural areas resembling plucked chicken skin or Moroccan leather</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐟</td><td><span class="eponym">Fish Mouth Wounds</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Ehlers-Danlos Syndrome</span></td><td class="desc">Wide gaping scars that open up after minor trauma — fish mouth appearance</td></tr>
+      <tr data-cat="animal"><td class="emoji">🦁</td><td><span class="eponym">Buffalo Hump</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Cushing's Syndrome, Chronic Steroid Use</span></td><td class="desc">Dorsocervical fat pad accumulation resembling a buffalo's hump</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐛</td><td><span class="eponym">Caterpillar Bodies</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Porphyria Cutanea Tarda</span></td><td class="desc">Eosinophilic, PAS-positive laminated bodies in blister roof — resembles caterpillar segments on histology</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐛</td><td><span class="eponym">Faun Tail Nevus</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Occult Spinal Dysraphism (Spina Bifida)</span></td><td class="desc">Tuft of hypertrichosis overlying lumbar spine — like a faun's tail, marker of neural tube defect</td></tr>
+      <tr data-cat="animal"><td class="emoji">🐒</td><td><span class="eponym">Monkey Facies</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Marasmus (Severe Protein-Energy Malnutrition)</span></td><td class="desc">Loss of buccal fat pads giving sunken appearance resembling a monkey's face</td></tr>
+      <tr data-cat="animal"><td class="emoji">🦫</td><td><span class="eponym">Bulldog Jaw</span></td><td><span class="cat-badge cat-animal">Animal</span></td><td><span class="disease">Congenital Syphilis (Stigmata)</span></td><td class="desc">Prognathism with short hard palate resembling a bulldog jaw</td></tr>
+    </tbody>
+  </table>
+  <div id="noResults" class="hidden" style="text-align:center;padding:60px;color:#8b949e;">No eponyms found matching your search.</div>
+</div>
+<script>
+  let currentCat = 'all';
+  function filterTable() {
+    const q = document.getElementById('searchBox').value.toLowerCase();
+    const rows = document.querySelectorAll('#mainTable tbody tr');
+    let count = 0;
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      const cat = row.getAttribute('data-cat');
+      const catMatch = currentCat === 'all' || cat === currentCat;
+      const textMatch = !q || text.includes(q);
+      if (catMatch && textMatch) { row.classList.remove('hidden'); count++; }
+      else { row.classList.add('hidden'); }
+    });
+    document.getElementById('countBar').textContent = 'Showing ' + count + ' eponyms';
+    document.getElementById('noResults').classList.toggle('hidden', count > 0);
+  }
+  function filterCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterTable();
+  }
+</script>
+</body>
+</html>

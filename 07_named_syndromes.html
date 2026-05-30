@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Named Syndromes & Genodermatoses – Dermatology PG Quiz</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',Arial,sans-serif; background:#0d1117; color:#e6edf3; }
+  .header { background:linear-gradient(135deg,#2d1a1a,#1a0d0d); padding:30px 40px; border-bottom:1px solid #30363d; }
+  .back { color:#ff7b72; text-decoration:none; font-size:0.9em; margin-bottom:8px; display:block; }
+  .header h1 { font-size:1.8em; font-weight:800; color:#ff7b72; }
+  .header p { color:#8b949e; font-size:0.95em; }
+  .controls { padding:20px 40px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; background:#161b22; border-bottom:1px solid #21262d; }
+  .search { flex:1; min-width:250px; padding:10px 16px; background:#0d1117; border:1px solid #30363d; border-radius:8px; color:#e6edf3; font-size:0.95em; outline:none; }
+  .search:focus { border-color:#ff7b72; }
+  .filter-btn { padding:8px 14px; border:1px solid #30363d; border-radius:20px; background:transparent; color:#8b949e; cursor:pointer; font-size:0.82em; transition:all 0.2s; }
+  .filter-btn.active, .filter-btn:hover { background:#b91c1c; border-color:#b91c1c; color:white; }
+  .container { padding:20px 40px; max-width:1400px; margin:0 auto; }
+  .tip-box { background:#1c2128; border:1px solid #ff7b7233; border-left:4px solid #ff7b72; border-radius:8px; padding:14px 18px; margin-bottom:20px; font-size:0.88em; color:#8b949e; }
+  .count-bar { color:#8b949e; font-size:0.85em; margin-bottom:16px; }
+  table { width:100%; border-collapse:collapse; background:#161b22; border-radius:10px; overflow:hidden; border:1px solid #30363d; }
+  thead { background:#1c2128; }
+  th { padding:12px 14px; text-align:left; font-size:0.8em; font-weight:700; color:#8b949e; text-transform:uppercase; letter-spacing:0.5px; border-bottom:1px solid #30363d; }
+  td { padding:12px 14px; border-bottom:1px solid #21262d; font-size:0.9em; line-height:1.5; vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#1c2128; }
+  .syn-name { font-weight:700; color:#ffa198; font-size:1em; }
+  .syn-alt { font-size:0.8em; color:#8b949e; display:block; }
+  .gene { color:#56d364; font-size:0.85em; font-family:monospace; }
+  .inheritance { font-size:0.82em; padding:2px 8px; border-radius:10px; font-weight:700; }
+  .AD { background:rgba(88,166,255,0.15); color:#58a6ff; }
+  .AR { background:rgba(63,185,80,0.15); color:#3fb950; }
+  .XLD { background:rgba(163,113,247,0.15); color:#a371f7; }
+  .XLR { background:rgba(240,136,62,0.15); color:#f0883e; }
+  .sporadic { background:rgba(139,148,158,0.15); color:#8b949e; }
+  .features { color:#c9d1d9; font-size:0.88em; }
+  .cat-badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.72em; font-weight:700; margin-right:4px; }
+  .cat-genodermatosis { background:rgba(227,179,65,0.15); color:#e3b341; }
+  .cat-paraneoplastic { background:rgba(255,123,114,0.2); color:#ffa198; }
+  .cat-hamartoma { background:rgba(63,185,80,0.15); color:#3fb950; }
+  .cat-dna { background:rgba(163,113,247,0.15); color:#a371f7; }
+  .cat-connective { background:rgba(88,166,255,0.15); color:#58a6ff; }
+  .cat-vascular { background:rgba(240,136,62,0.15); color:#f0883e; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="index.html" class="back">← Back to Index</a>
+  <h1>🧬 Named Syndromes, Genodermatoses & Paraneoplastic Conditions</h1>
+  <p>Eponymous syndromes with genetics, key features, and exam-relevant facts</p>
+</div>
+<div class="controls">
+  <input type="text" class="search" id="searchBox" placeholder="Search syndrome name, gene, or feature..." oninput="filterTable()">
+  <button class="filter-btn active" onclick="filterCat('all', this)">All</button>
+  <button class="filter-btn" onclick="filterCat('genodermatosis', this)">Genodermatoses</button>
+  <button class="filter-btn" onclick="filterCat('hamartoma', this)">Hamartoma/Phakomatosis</button>
+  <button class="filter-btn" onclick="filterCat('dna', this)">DNA Repair Defects</button>
+  <button class="filter-btn" onclick="filterCat('paraneoplastic', this)">Paraneoplastic</button>
+  <button class="filter-btn" onclick="filterCat('connective', this)">Connective Tissue</button>
+  <button class="filter-btn" onclick="filterCat('vascular', this)">Vascular</button>
+</div>
+<div class="container">
+  <div class="tip-box">💡 <strong>Exam Focus:</strong> For each syndrome, know: (1) Gene/chromosome, (2) Inheritance, (3) Cutaneous hallmark, (4) Systemic associations, (5) Malignancy risk. Neurofibromatosis, Tuberous Sclerosis, Cowden, Muir-Torre, and all DNA repair syndromes are high-yield.</div>
+  <div class="count-bar" id="countBar">Showing all syndromes</div>
+  <table id="mainTable">
+    <thead><tr><th>Syndrome</th><th>Category</th><th>Inheritance / Gene</th><th>Key Cutaneous Features</th><th>Systemic / Exam Pearls</th></tr></thead>
+    <tbody>
+      <!-- NEUROCUTANEOUS / HAMARTOMA -->
+      <tr data-cat="hamartoma"><td><span class="syn-name">Neurofibromatosis Type 1</span><span class="syn-alt">Von Recklinghausen Disease</span></td><td><span class="cat-badge cat-hamartoma">Phakomatosis</span></td><td><span class="inheritance AD">AD</span><br><span class="gene">NF1 (17q11.2)</span></td><td class="features">≥6 CALMs, neurofibromas, plexiform neurofibromas, Crowe's sign (axillary freckling), Lisch nodules</td><td class="features">⚡ 7 diagnostic criteria; MPNST risk; optic glioma; phaeochromocytoma; pseudarthrosis</td></tr>
+      <tr data-cat="hamartoma"><td><span class="syn-name">Tuberous Sclerosis Complex</span><span class="syn-alt">Bourneville Disease</span></td><td><span class="cat-badge cat-hamartoma">Phakomatosis</span></td><td><span class="inheritance AD">AD</span><br><span class="gene">TSC1 (9q34) / TSC2 (16p13.3)</span></td><td class="features">Ash-leaf macules (Wood's lamp), shagreen patches, periungual fibromas (Koenen tumors), facial angiofibromas (adenoma sebaceum)</td><td class="features">⚡ Epilepsy, intellectual disability, cortical tubers, renal angiomyolipoma, cardiac rhabdomyoma</td></tr>
+      <tr data-cat="hamartoma"><td><span class="syn-name">Sturge-Weber Syndrome</span></td><td><span class="cat-badge cat-vascular">Vascular</span></td><td><span class="inheritance sporadic">Sporadic</span><br><span class="gene">GNAQ (somatic)</span></td><td class="features">Port wine stain (nevus flammeus) — trigeminal V1/V2 distribution; tomato catsup fundus</td><td class="features">⚡ Ipsilateral leptomeningeal angiomatosis; epilepsy; glaucoma; tram-track calcifications on CT</td></tr>
+      <tr data-cat="hamartoma"><td><span class="syn-name">Cowden Syndrome</span><span class="syn-alt">Multiple Hamartoma Syndrome</span></td><td><span class="cat-badge cat-hamartoma">PTEN Hamartoma</span></td><td><span class="inheritance AD">AD</span><br><span class="gene">PTEN (10q23)</span></td><td class="features">Trichilemmomas (multiple), facial papules, acral keratoses, oral cobblestoning, sclerotic fibromas</td><td class="features">⚡ Breast cancer (lifetime risk 85%), thyroid cancer, uterine cancer; PTEN mutation = Lhermitte-Duclos</td></tr>
+      <tr data-cat="hamartoma"><td><span class="syn-name">Muir-Torre Syndrome</span></td><td><span class="cat-badge cat-paraneoplastic">Paraneoplastic</span></td><td><span class="inheritance AD">AD</span><br><span class="gene">MLH1, MSH2 (MMR genes)</span></td><td class="features">Sebaceous adenomas, sebaceous carcinomas, sebaceous epitheliomas, keratoacanthomas</td><td class="features">⚡ Lynch syndrome variant; colorectal cancer; GI malignancies; microsatellite instability</td></tr>
+      <!-- DNA REPAIR DEFECTS -->
+      <tr data-cat="dna"><td><span class="syn-name">Xeroderma Pigmentosum (XP)</span></td><td><span class="cat-badge cat-dna">DNA Repair</span></td><td><span class="inheritance AR">AR</span><br><span class="gene">XPA–XPG genes (NER defect)</span></td><td class="features">Severe photosensitivity, poikiloderma, multiple skin cancers (BCC, SCC, MM) before age 10, ocular photophobia</td><td class="features">⚡ 8 complementation groups (XPA-XPG + XPV); 1000x increased skin cancer risk; neurological involvement (De Sanctis-Cacchione)</td></tr>
+      <tr data-cat="dna"><td><span class="syn-name">Bloom Syndrome</span></td><td><span class="cat-badge cat-dna">DNA Repair</span></td><td><span class="inheritance AR">AR</span><br><span class="gene">BLM/RECQL3 (15q26.1)</span></td><td class="features">Butterfly telangiectatic erythema (malar), photosensitivity, café-au-lait macules, short stature</td><td class="features">⚡ Sister chromatid exchanges ↑↑ (diagnostic); leukemia, lymphoma, solid tumors risk; Ashkenazi Jewish</td></tr>
+      <tr data-cat="dna"><td><span class="syn-name">Cockayne Syndrome</span></td><td><span class="cat-badge cat-dna">DNA Repair</span></td><td><span class="inheritance AR">AR</span><br><span class="gene">ERCC8(CSA)/ERCC6(CSB)</span></td><td class="features">Photosensitivity, progeria (premature aging), bird-like facies, large ears and nose, cachectic dwarfism</td><td class="features">⚡ Transcription-coupled NER defect; no skin cancer (unlike XP); cataracts, deafness, retinal dystrophy</td></tr>
+      <tr data-cat="dna"><td><span class="syn-name">Rothmund-Thomson Syndrome</span></td><td><span class="cat-badge cat-dna">DNA Repair</span></td><td><span class="inheritance AR">AR</span><br><span class="gene">RECQL4 (8q24.3)</span></td><td class="features">Poikiloderma (face onset 3-6mo → extremities), sparse hair/eyebrows, juvenile cataracts</td><td class="features">⚡ Osteosarcoma risk; radial ray defects; short stature; type II: RECQL4 + osteosarcoma</td></tr>
+      <tr data-cat="dna"><td><span class="syn-name">Werner Syndrome</span><span class="syn-alt">Adult Progeria</span></td><td><span class="cat-badge cat-dna">Progeroid</span></td><td><span class="inheritance AR">AR</span><br><span class="gene">WRN/RECQL2 (8p12)</span></td><td class="features">Premature aging (after puberty), scleroderma-like skin, bird beak nose, loss of subcutaneous fat</td><td class="features">⚡ Diabetes, cataracts, atherosclerosis early; sarcoma risk (rare variant tumors); hypogonadism</td></tr>
+      <tr data-cat="dna"><td><span class="syn-name">Ataxia Telangiectasia</span><span class="syn-alt">Louis-Bar Syndrome</span></td><td><span class="cat-badge cat-dna">DNA Repair</span></td><td><span class="inheritance AR">AR</span><br><span class="gene">ATM (11q22-23)</span></td><td class="features">Oculocutaneous telangiectasia (conjunctiva first, then ears/flexures), café-au-lait macules, progeric hair</td><td class="features">⚡ Cerebellar ataxia (first sign); combined immunodeficiency; lymphoma/leukemia risk; elevated AFP; IgA deficiency</td></tr>
+      <!-- ICHTHYOSES / GENODERMATOSES -->
+      <tr data-cat="genodermatosis"><td><span class="syn-name">Netherton Syndrome</span></td><td><span class="cat-badge cat-genodermatosis">Ichthyosis</span></td><td><span class="inheritance AR">AR</span><br><span class="gene">SPINK5 (5q32)</span></td><td class="features">Ichthyosis linearis circumflexa (migratory polycyclic erythematous plaques), trichorrhexis invaginata (bamboo hair)</td><td class="features">⚡ Triad: ichthyosis + bamboo hair + atopy; LEKTI protein; high IgE; food allergies; hypernatremia in neonates</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="syn-name">Darier Disease</span><span class="syn-alt">Keratosis Follicularis</span></td><td><span class="cat-badge cat-genodermatosis">Acantholytic</span></td><td><span class="inheritance AD">AD</span><br><span class="gene">ATP2A2 (12q23-24)</span></td><td class="features">Greasy, warty papules in seborrhoeic distribution, nail V-notching + red/white bands, cobblestone oral mucosa</td><td class="features">⚡ SERCA2 calcium pump; aggravated by heat/UV; Darier sign (not the skin one); acitretin treatment</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="syn-name">Hailey-Hailey Disease</span><span class="syn-alt">Benign Familial Pemphigus</span></td><td><span class="cat-badge cat-genodermatosis">Acantholytic</span></td><td><span class="inheritance AD">AD</span><br><span class="gene">ATP2C1 (3q22)</span></td><td class="features">Recurrent blisters/erosions in flexures (axilla, groin, neck), macerated plaques, Nikolsky positive</td><td class="features">⚡ Golgi calcium pump; "dilapidated brick wall" histology; aggravated by friction, sweating, infection</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="syn-name">Incontinentia Pigmenti</span><span class="syn-alt">Bloch-Sulzberger Syndrome</span></td><td><span class="cat-badge cat-genodermatosis">X-linked</span></td><td><span class="inheritance XLD">X-linked Dominant</span><br><span class="gene">IKBKG/NEMO (Xq28)</span></td><td class="features">4 stages: vesicobullous → verrucous → hyperpigmented (swirls along Blaschko) → atrophic/hypopigmented</td><td class="features">⚡ Lethal in males; female with alternating lines; dental, eye, CNS involvement; Bloch-Sulzberger</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="syn-name">Epidermolysis Bullosa (EB)</span></td><td><span class="cat-badge cat-genodermatosis">Mechanobullous</span></td><td><span class="inheritance AD">AD/AR</span><br><span class="gene">Various (COL7A1, LAMA3, LAMB3, LAMC2 etc)</span></td><td class="features">Blistering from minor trauma; EB simplex (intraepidermal), junctional EB, dystrophic EB (sublamina densa)</td><td class="features">⚡ Herlitz JEB = most severe; DEB (Hallopeau-Siemens) — pseudosyndactyly, mitten hand; SCC risk in dystrophic EB</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="syn-name">Pseudoxanthoma Elasticum (PXE)</span></td><td><span class="cat-badge cat-genodermatosis">Connective Tissue</span></td><td><span class="inheritance AR">AR (mostly)</span><br><span class="gene">ABCC6 (16p13.1)</span></td><td class="features">Yellowish papules in flexures (neck, axilla) — chicken skin / Moroccan leather; angioid streaks in retina</td><td class="features">⚡ Calcification of elastic fibers; GI bleeding; premature atherosclerosis; Grönblad-Strandberg</td></tr>
+      <!-- CONNECTIVE TISSUE -->
+      <tr data-cat="connective"><td><span class="syn-name">Marfan Syndrome</span></td><td><span class="cat-badge cat-connective">Connective Tissue</span></td><td><span class="inheritance AD">AD</span><br><span class="gene">FBN1 (15q21.1)</span></td><td class="features">Striae distensae, skin hyperextensibility; Thumb sign, Wrist sign, Umbilical sign</td><td class="features">⚡ Aortic root dilation (main cause of death); ectopia lentis; tall, arachnodactyly; Ghent criteria</td></tr>
+      <tr data-cat="connective"><td><span class="syn-name">Ehlers-Danlos Syndrome (EDS)</span></td><td><span class="cat-badge cat-connective">Connective Tissue</span></td><td><span class="inheritance AD">AD/AR</span><br><span class="gene">COL5A1/COL5A2 (classical)</span></td><td class="features">Skin hyperextensibility, fish mouth scars, molluscoid pseudotumors; Gorlin's sign (tongue to nose)</td><td class="features">⚡ 13 types; hypermobile = most common; classic = stretchy skin + poor healing; kyphoscoliotic = AR</td></tr>
+      <!-- PARANEOPLASTIC -->
+      <tr data-cat="paraneoplastic"><td><span class="syn-name">Bazex Syndrome</span><span class="syn-alt">Acrokeratosis Paraneoplastica</span></td><td><span class="cat-badge cat-paraneoplastic">Paraneoplastic</span></td><td><span class="inheritance sporadic">Acquired/Paraneoplastic</span></td><td class="features">Psoriasiform plaques on ears, nose, hands, feet (acral distribution); nail dystrophy</td><td class="features">⚡ Oropharynx (48%), lung (18%), esophagus (11%) carcinomas; MUST find primary; precedes cancer diagnosis</td></tr>
+      <tr data-cat="paraneoplastic"><td><span class="syn-name">Howel-Evans Syndrome</span><span class="syn-alt">Tylosis with Esophageal Cancer</span></td><td><span class="cat-badge cat-paraneoplastic">Paraneoplastic</span></td><td><span class="inheritance AD">AD</span><br><span class="gene">RHBDF2 (17q25)</span></td><td class="features">Focal palmoplantar keratoderma (tylosis), oral leukokeratosis, follicular keratosis</td><td class="features">⚡ Esophageal SCC risk 95% by age 65; type A = malignant association; type B = non-malignant</td></tr>
+      <tr data-cat="paraneoplastic"><td><span class="syn-name">Leser-Trelat Sign</span></td><td><span class="cat-badge cat-paraneoplastic">Paraneoplastic</span></td><td><span class="inheritance sporadic">Acquired</span></td><td class="features">Sudden explosive eruption of multiple seborrhoeic keratoses with pruritus</td><td class="features">⚡ GI adenocarcinoma (colon/stomach), lymphoma, lung cancer; controversial whether truly paraneoplastic</td></tr>
+      <tr data-cat="paraneoplastic"><td><span class="syn-name">Acanthosis Nigricans (Malignant)</span></td><td><span class="cat-badge cat-paraneoplastic">Paraneoplastic</span></td><td><span class="inheritance sporadic">Acquired</span></td><td class="features">Sudden, severe, widespread velvet-like hyperpigmentation involving unusual sites (palms, lips, oral)</td><td class="features">⚡ Gastric adenocarcinoma most common; precedes or accompanies cancer; tripe palms (palmar AN) = very specific</td></tr>
+      <tr data-cat="paraneoplastic"><td><span class="syn-name">Dermatomyositis</span></td><td><span class="cat-badge cat-paraneoplastic">Autoimmune/Para</span></td><td><span class="inheritance sporadic">Acquired</span></td><td class="features">Heliotrope rash, Gottron's papules/sign, Shawl/V/Holster sign, mechanic's hands, cuticular changes</td><td class="features">⚡ Malignancy in 25% adults (ovary, lung, colon, nasopharynx); MSA antibodies guide prognosis</td></tr>
+      <!-- VASCULAR -->
+      <tr data-cat="vascular"><td><span class="syn-name">Hereditary Hemorrhagic Telangiectasia</span><span class="syn-alt">Osler-Weber-Rendu Disease</span></td><td><span class="cat-badge cat-vascular">Vascular</span></td><td><span class="inheritance AD">AD</span><br><span class="gene">ENG (HHT1) / ALK1 (HHT2)</span></td><td class="features">Telangiectasias on lips, tongue, fingertips, nasal mucosa; recurrent epistaxis (hallmark)</td><td class="features">⚡ Pulmonary/hepatic/cerebral AVMs; 4 Curacao criteria (epistaxis, telangiectasia, visceral, family Hx)</td></tr>
+      <tr data-cat="vascular"><td><span class="syn-name">Klippel-Trénaunay Syndrome</span></td><td><span class="cat-badge cat-vascular">Vascular</span></td><td><span class="inheritance sporadic">Sporadic</span><br><span class="gene">PIK3CA (somatic)</span></td><td class="features">Port wine stain, soft tissue/bone hypertrophy, varicose veins — all on same limb (triad)</td><td class="features">⚡ Capillary-lymphatic-venous malformation; lower limb most common; Parkes-Weber if AVM component</td></tr>
+      <!-- OTHERS -->
+      <tr data-cat="hamartoma"><td><span class="syn-name">Peutz-Jeghers Syndrome</span></td><td><span class="cat-badge cat-hamartoma">GI/Skin</span></td><td><span class="inheritance AD">AD</span><br><span class="gene">STK11/LKB1 (19p13.3)</span></td><td class="features">Melanotic macules on lips, oral mucosa, perioral skin, fingertips; GI hamartomatous polyps</td><td class="features">⚡ GI, breast, ovarian cancer risk; mucocutaneous pigmentation fades with age (lips) except oral</td></tr>
+      <tr data-cat="hamartoma"><td><span class="syn-name">Gardner Syndrome</span></td><td><span class="cat-badge cat-hamartoma">FAP Variant</span></td><td><span class="inheritance AD">AD</span><br><span class="gene">APC (5q21)</span></td><td class="features">Epidermoid cysts (multiple), fibromas, desmoid tumors, osteomas; supernumerary teeth</td><td class="features">⚡ Familial adenomatous polyposis variant; 100% colorectal cancer risk if untreated</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="syn-name">Gorlin Syndrome</span><span class="syn-alt">Basal Cell Nevus Syndrome</span></td><td><span class="cat-badge cat-genodermatosis">BCNS</span></td><td><span class="inheritance AD">AD</span><br><span class="gene">PTCH1 (9q22)</span></td><td class="features">Multiple BCCs from young age, palmar/plantar pits, jaw keratocysts (odontogenic)</td><td class="features">⚡ Hedgehog pathway (PTCH1); calcified falx cerebri; medulloblastoma risk; bifid ribs; macrocephaly</td></tr>
+    </tbody>
+  </table>
+  <div id="noResults" class="hidden" style="text-align:center;padding:60px;color:#8b949e;">No syndromes found matching your search.</div>
+</div>
+<script>
+  let currentCat = 'all';
+  function filterTable() {
+    const q = document.getElementById('searchBox').value.toLowerCase();
+    const rows = document.querySelectorAll('#mainTable tbody tr');
+    let count = 0;
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      const cat = row.getAttribute('data-cat');
+      const catMatch = currentCat === 'all' || cat === currentCat;
+      const textMatch = !q || text.includes(q);
+      if (catMatch && textMatch) { row.classList.remove('hidden'); count++; }
+      else { row.classList.add('hidden'); }
+    });
+    document.getElementById('countBar').textContent = 'Showing ' + count + ' syndromes';
+    document.getElementById('noResults').classList.toggle('hidden', count > 0);
+  }
+  function filterCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterTable();
+  }
+</script>
+</body>
+</html>

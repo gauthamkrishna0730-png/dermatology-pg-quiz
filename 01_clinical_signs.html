@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinical Eponymous Signs – Dermatology PG Quiz</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d1117; color: #e6edf3; }
+  .header { background: linear-gradient(135deg, #1a2744, #0d2137); padding: 30px 40px; border-bottom: 1px solid #30363d; display: flex; align-items: center; gap: 16px; }
+  .header h1 { font-size: 1.8em; font-weight: 800; color: #58a6ff; }
+  .header p { color: #8b949e; font-size: 0.95em; }
+  .back { color: #58a6ff; text-decoration: none; font-size: 0.9em; margin-bottom: 8px; display: block; }
+  .controls { padding: 20px 40px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; background: #161b22; border-bottom: 1px solid #21262d; }
+  .search { flex: 1; min-width: 250px; padding: 10px 16px; background: #0d1117; border: 1px solid #30363d; border-radius: 8px; color: #e6edf3; font-size: 0.95em; outline: none; }
+  .search:focus { border-color: #58a6ff; }
+  .filter-btn { padding: 8px 16px; border: 1px solid #30363d; border-radius: 20px; background: transparent; color: #8b949e; cursor: pointer; font-size: 0.85em; transition: all 0.2s; }
+  .filter-btn.active, .filter-btn:hover { background: #1f6feb; border-color: #1f6feb; color: white; }
+  .container { padding: 20px 40px; max-width: 1400px; margin: 0 auto; }
+  .count-bar { color: #8b949e; font-size: 0.85em; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; background: #161b22; border-radius: 12px; overflow: hidden; border: 1px solid #30363d; }
+  thead { background: #1c2128; }
+  th { padding: 14px 16px; text-align: left; font-size: 0.82em; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #30363d; }
+  td { padding: 13px 16px; border-bottom: 1px solid #21262d; font-size: 0.92em; line-height: 1.5; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1c2128; }
+  .sign-name { font-weight: 700; color: #79c0ff; }
+  .alt-name { font-size: 0.82em; color: #8b949e; display: block; }
+  .disease { color: #56d364; font-weight: 600; }
+  .description { color: #c9d1d9; }
+  .cat-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.75em; font-weight: 600; margin-bottom: 4px; }
+  .cat-bullous { background: rgba(255,123,114,0.15); color: #ff7b72; }
+  .cat-psoriasis { background: rgba(88,166,255,0.15); color: #58a6ff; }
+  .cat-ctd { background: rgba(163,113,247,0.15); color: #a371f7; }
+  .cat-infectious { background: rgba(63,185,80,0.15); color: #3fb950; }
+  .cat-genodermatosis { background: rgba(227,179,65,0.15); color: #e3b341; }
+  .cat-vasculature { background: rgba(240,136,62,0.15); color: #f0883e; }
+  .cat-hair { background: rgba(121,192,255,0.15); color: #79c0ff; }
+  .cat-nail { background: rgba(86,211,100,0.15); color: #56d364; }
+  .cat-malignancy { background: rgba(255,123,114,0.2); color: #ffa198; }
+  .cat-metabolic { background: rgba(163,113,247,0.2); color: #d2a8ff; }
+  .cat-other { background: rgba(139,148,158,0.15); color: #8b949e; }
+  .hidden { display: none; }
+  .no-results { text-align: center; padding: 60px; color: #8b949e; }
+  .tip-box { background: #1c2128; border: 1px solid #3d88ff33; border-left: 4px solid #58a6ff; border-radius: 8px; padding: 14px 18px; margin-bottom: 20px; font-size: 0.88em; color: #8b949e; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <a href="index.html" class="back">← Back to Index</a>
+    <h1>🔍 Clinical Eponymous Signs</h1>
+    <p>80+ named clinical signs in dermatology — searchable by sign, disease, or category</p>
+  </div>
+</div>
+<div class="controls">
+  <input type="text" class="search" id="searchBox" placeholder="Search sign name, disease, or description..." oninput="filterTable()">
+  <button class="filter-btn active" onclick="filterCat('all', this)">All</button>
+  <button class="filter-btn" onclick="filterCat('bullous', this)">Bullous</button>
+  <button class="filter-btn" onclick="filterCat('psoriasis', this)">Psoriasis</button>
+  <button class="filter-btn" onclick="filterCat('ctd', this)">CTD/Autoimmune</button>
+  <button class="filter-btn" onclick="filterCat('infectious', this)">Infectious</button>
+  <button class="filter-btn" onclick="filterCat('genodermatosis', this)">Genodermatosis</button>
+  <button class="filter-btn" onclick="filterCat('malignancy', this)">Malignancy</button>
+  <button class="filter-btn" onclick="filterCat('hair', this)">Hair/Scalp</button>
+  <button class="filter-btn" onclick="filterCat('nail', this)">Nail</button>
+</div>
+<div class="container">
+  <div class="tip-box">💡 <strong>Exam Tip:</strong> Nikolsky sign, Auspitz sign, Darier sign, and Hutchinson sign are the most frequently tested eponymous signs in PG dermatology exams. Pay attention to the <em>disease specificity</em> — many signs appear in multiple conditions.</div>
+  <div class="count-bar" id="countBar">Showing 81 signs</div>
+  <table id="signsTable">
+    <thead>
+      <tr><th>Sign Name</th><th>Category</th><th>Associated Disease(s)</th><th>Description / What to Look For</th></tr>
+    </thead>
+    <tbody>
+      <tr data-cat="bullous"><td><span class="sign-name">Nikolskiy's Sign</span><span class="alt-name">Nikolsky Sign</span></td><td><span class="cat-badge cat-bullous">Bullous</span></td><td><span class="disease">Pemphigus vulgaris, TEN, SSSS</span></td><td class="description">Easy peeling/shearing of skin on applying tangential/lateral pressure over normal-appearing skin or a bony prominence</td></tr>
+      <tr data-cat="bullous"><td><span class="sign-name">Asboe-Hansen Sign</span><span class="alt-name">Blister Spread Sign</span></td><td><span class="cat-badge cat-bullous">Bullous</span></td><td><span class="disease">Pemphigus, Bullous Pemphigoid</span></td><td class="description">Enlargement of bulla by applying finger pressure to a small, intact, tense bulla — fluid spreads laterally under skin</td></tr>
+      <tr data-cat="bullous"><td><span class="sign-name">Bulla Spread Sign</span></td><td><span class="cat-badge cat-bullous">Bullous</span></td><td><span class="disease">Pemphigus</span></td><td class="description">Lateral spread of bulla under pressure — similar to Asboe-Hansen</td></tr>
+      <tr data-cat="bullous"><td><span class="sign-name">Hypopyon Sign</span></td><td><span class="cat-badge cat-bullous">Bullous</span></td><td><span class="disease">Pyodermas, Infected vesicobullous disorders</span></td><td class="description">Transverse fluid level comprising of purulent material at the bottom when patient stands — pus settles like hypopyon in eye</td></tr>
+      <tr data-cat="psoriasis"><td><span class="sign-name">Auspitz Sign</span></td><td><span class="cat-badge cat-psoriasis">Psoriasis</span></td><td><span class="disease">Psoriasis, Darier's disease, Actinic keratosis</span></td><td class="description">Pinpoint bleeding (punctate bleeding) on progressive removal of scales, due to exposure of dermal papillae</td></tr>
+      <tr data-cat="psoriasis"><td><span class="sign-name">Candle Grease Sign</span><span class="alt-name">Grattage Sign</span></td><td><span class="cat-badge cat-psoriasis">Psoriasis</span></td><td><span class="disease">Psoriasis</span></td><td class="description">Scales of psoriasis when scraped with fingernail come off like wax from a candle, in uniform layers</td></tr>
+      <tr data-cat="psoriasis"><td><span class="sign-name">Oil Spot / Oil Drop Sign</span></td><td><span class="cat-badge cat-psoriasis">Psoriasis</span></td><td><span class="disease">Nail Psoriasis</span></td><td class="description">Yellow-brown oval area of nail bed separation resembling an oil drop seen through the nail plate</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Gottron's Sign</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Dermatomyositis</span></td><td class="description">Scaly erythematous eruption on the dorsa of hands, over MCP and PIP joints (flat-topped violaceous papules)</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Shawl Sign</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Dermatomyositis</span></td><td class="description">Confluent macular violaceous erythema on posterior neck and shoulders resembling a shawl</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Holster Sign</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Dermatomyositis</span></td><td class="description">Confluent macular violaceous erythema on lateral hip and thighs, resembling a holster</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">V-Sign</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Dermatomyositis</span></td><td class="description">Confluent macular violaceous erythema on anterior neck and chest in a V-shaped distribution</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Samitz's Sign</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Dermatomyositis</span></td><td class="description">Dystrophic and ragged cuticle — cuticle shows overgrowth, irregularity, and hemorrhagic changes</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Carpet Tack Sign</span><span class="alt-name">Tin Tack Sign / Cat Tongue Sign</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Discoid Lupus Erythematosus</span></td><td class="description">When scales of DLE are removed, horny plugs are seen on undersurface filling dilated hair follicles — like carpet tacks</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Shuster's Sign</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Discoid Lupus Erythematosus</span></td><td class="description">Scarring of the concha (ear) from discoid lupus lesions — seen in 30% of DLE cases</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Butterfly Rash</span><span class="alt-name">Malar Rash</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">SLE, Pellagra, Rosacea</span></td><td class="description">Erythema distributed across cheeks and nose bridge in a butterfly pattern, sparing nasolabial folds in SLE</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Raccoon Sign</span><span class="alt-name">Owl Eye / Eye Mask Sign</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Neonatal Lupus Erythematosus; also periorbital hemorrhage in basilar skull fracture</span></td><td class="description">Erythematous, slightly scaly eruption on the face and periorbital skin resembling a raccoon mask</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Barnett's Sign</span><span class="alt-name">Scleroderma Neck Sign</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Systemic Sclerosis (Scleroderma)</span></td><td class="description">Ridging and tightening of neck skin on extension with visible tight band — skin unable to fold</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Ingram's Sign</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Progressive Systemic Sclerosis</span></td><td class="description">Inability to retract the lower eyelid due to underlying skin sclerosis</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Prayer Sign</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Diabetic Cheiroarthropathy, Systemic Sclerosis</span></td><td class="description">Inability to bring the palms completely together in prayer position due to skin and joint thickening</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Reverse Namaskar Sign</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Ehlers-Danlos Syndrome</span></td><td class="description">Ability to fold forearms behind the back with opposed palms (hyperextensibility)</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Groove Sign (Greenblatt)</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Lymphogranuloma Venereum (LGV)</span></td><td class="description">Groove between inguinal and femoral lymph node enlargement separated by Poupart's (inguinal) ligament — pathognomonic of LGV</td></tr>
+      <tr data-cat="ctd"><td><span class="sign-name">Groove Sign (Eosinophilic Fasciitis)</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Eosinophilic Fasciitis (Shulman's Syndrome)</span></td><td class="description">Linear groove/indentation along superficial veins of medial upper extremity when arm is raised</td></tr>
+      <tr data-cat="infectious"><td><span class="sign-name">Pastia's Sign</span><span class="alt-name">Pastia's Lines</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Streptococcal Scarlet Fever</span></td><td class="description">Linear petechial eruption in skin folds — especially antecubital fossae and axillary folds. Persist after rash fades</td></tr>
+      <tr data-cat="infectious"><td><span class="sign-name">Forschheimer's Sign</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Rubella (20% cases), Infectious Mononucleosis</span></td><td class="description">Enanthem of dull-red macules/petechiae confined to the soft palate during prodromal period</td></tr>
+      <tr data-cat="infectious"><td><span class="sign-name">Chagas-Mazza-Romaña's Sign</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Chagas' Disease (T. cruzi)</span></td><td class="description">Unilateral painless swelling of eyelids and orbit after conjunctival inoculation — portal of entry sign</td></tr>
+      <tr data-cat="infectious"><td><span class="sign-name">Milian's Ear Sign</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Erysipelas vs Cellulitis differentiation</span></td><td class="description">Ear (pinna) is involved in erysipelas but spared in cellulitis — helps distinguish the two</td></tr>
+      <tr data-cat="infectious"><td><span class="sign-name">Wimberger's Sign</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Congenital Syphilis</span></td><td class="description">Bilateral, symmetrical, well-defined metaphyseal defects on medial upper tibia surface on X-ray</td></tr>
+      <tr data-cat="infectious"><td><span class="sign-name">Higoumenaki's Sign</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Late Congenital Syphilis</span></td><td class="description">Enlargement/thickening of sternal end of clavicle</td></tr>
+      <tr data-cat="infectious"><td><span class="sign-name">Pitaluga's Sign</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Kala-azar (Visceral Leishmaniasis)</span></td><td class="description">Acquired hypertrichosis of eyelashes (long, thick eyelashes) in kala-azar patients</td></tr>
+      <tr data-cat="infectious"><td><span class="sign-name">Winterbottom's Sign</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">African Trypanosomiasis (Sleeping Sickness)</span></td><td class="description">Posterior cervical chain lymph node enlargement — classic early sign of T. brucei gambiense</td></tr>
+      <tr data-cat="infectious"><td><span class="sign-name">Volcano Sign</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Old World Cutaneous Leishmaniasis</span></td><td class="description">Ulcerated center with erythematous, crusted, raised border resembling a volcano crater</td></tr>
+      <tr data-cat="infectious"><td><span class="sign-name">Breakfast, Lunch & Dinner Sign</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Bed Bug Bites</span></td><td class="description">Linear or grouped pattern of 3–5 bites in a row, representing the insect's feeding pathway</td></tr>
+      <tr data-cat="infectious"><td><span class="sign-name">Hang Glider Sign</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Scabies (Sarcoptes scabiei)</span></td><td class="description">Dark triangular biting apparatus at end of subcorneal burrow visible on dermoscopy</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="sign-name">Crowe's Sign</span></td><td><span class="cat-badge cat-genodermatosis">Genodermatosis</span></td><td><span class="disease">Neurofibromatosis Type 1 (NF1)</span></td><td class="description">Axillary and/or inguinal freckling (small freckle-like macules in skin folds)</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="sign-name">Patrick Yesudian Sign</span></td><td><span class="cat-badge cat-genodermatosis">Genodermatosis</span></td><td><span class="disease">Neurofibromatosis Type 1</span></td><td class="description">Palmar melanotic macules (palmar freckling) — a useful diagnostic sign in NF1</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="sign-name">Buttonhole Sign</span></td><td><span class="cat-badge cat-genodermatosis">Genodermatosis</span></td><td><span class="disease">NF1, Anetoderma, Dermatofibroma</span></td><td class="description">Neurofibroma can be invaginated back into subcutis with finger pressure, like pushing a button through a buttonhole</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="sign-name">Gorlin's Sign</span></td><td><span class="cat-badge cat-genodermatosis">Genodermatosis</span></td><td><span class="disease">Ehlers-Danlos Syndrome</span></td><td class="description">Ability to touch tip of nose with tip of tongue (hypermobility/tissue laxity)</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="sign-name">Thumb Sign (Steinberg Sign)</span></td><td><span class="cat-badge cat-genodermatosis">Genodermatosis</span></td><td><span class="disease">Marfan Syndrome</span></td><td class="description">When patient clenches fist, entire thumbnail protrudes beyond ulnar border of hand — due to long thumbs (arachnodactyly)</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="sign-name">Wrist Sign (Walker's Sign)</span></td><td><span class="cat-badge cat-genodermatosis">Genodermatosis</span></td><td><span class="disease">Marfan Syndrome</span></td><td class="description">Distal phalanges of first and fifth fingers overlap when wrapped around opposite wrist</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="sign-name">Umbilical Sign</span></td><td><span class="cat-badge cat-genodermatosis">Genodermatosis</span></td><td><span class="disease">Marfan Syndrome</span></td><td class="description">Ability to touch umbilicus by bringing right hand crossing over back from left side (long arms)</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="sign-name">Albright's Dimple Sign</span></td><td><span class="cat-badge cat-genodermatosis">Genodermatosis</span></td><td><span class="disease">Albright's Hereditary Osteodystrophy</span></td><td class="description">Dimple over knuckle of fourth metacarpal when patient clenches fist, due to short 4th metacarpal</td></tr>
+      <tr data-cat="genodermatosis"><td><span class="sign-name">Hair Collar Sign</span></td><td><span class="cat-badge cat-genodermatosis">Genodermatosis</span></td><td><span class="disease">Cranial Dysraphism, Encephalocele, Meningocele</span></td><td class="description">Collar of hypertrichosis surrounding a smooth, dome-shaped, hairless scalp nodule — marker of underlying neural tube defect</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Coudability Sign</span></td><td><span class="cat-badge cat-hair">Hair</span></td><td><span class="disease">Alopecia Areata</span></td><td class="description">Normal-looking hairs that are tapered at proximal end and kink/fold when bent — a type of exclamation mark hair variant</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Friar Tuck Sign</span></td><td><span class="cat-badge cat-hair">Hair</span></td><td><span class="disease">Trichotillomania</span></td><td class="description">Hair sparing over occipital area with central or wave-like plucking pattern — patient cannot reach occiput to pull</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Hamburger Sign</span></td><td><span class="cat-badge cat-hair">Hair</span></td><td><span class="disease">Trichotillomania</span></td><td class="description">On trichoscopy: vertically oriented split hair shafts with proteinaceous material and erythrocytes within the shaft</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Flag Sign (Clinical)</span></td><td><span class="cat-badge cat-metabolic">Metabolic</span></td><td><span class="disease">Kwashiorkor / Protein Malnutrition</span></td><td class="description">Alternating bands of normally pigmented and hypopigmented zones in hair shaft — periods of nutritional deficit</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Antenna Sign</span></td><td><span class="cat-badge cat-hair">Hair</span></td><td><span class="disease">Keratosis Pilaris</span></td><td class="description">Long keratin strands glinting when viewed under tangential light in individual follicles</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Hertoghe's Sign</span><span class="alt-name">Queen Anne's Sign</span></td><td><span class="cat-badge cat-hair">Hair</span></td><td><span class="disease">Hypothyroidism, Leprosy, Atopic Dermatitis, Follicular Mucinosis</span></td><td class="description">Loss of lateral one-third of eyebrows (superciliary madarosis)</td></tr>
+      <tr data-cat="nail"><td><span class="sign-name">Hutchinson's Sign (Melanonychia)</span></td><td><span class="cat-badge cat-nail">Nail</span></td><td><span class="disease">Subungual Melanoma</span></td><td class="description">Extension of pigmentation from the nail bed/matrix to the proximal nail fold and cuticle — highly suspicious for melanoma</td></tr>
+      <tr data-cat="nail"><td><span class="sign-name">Micro-Hutchinson's Sign</span></td><td><span class="cat-badge cat-nail">Nail</span></td><td><span class="disease">Early Nail Apparatus Melanoma</span></td><td class="description">Periungual tissue pigmentation visible only by dermoscopy, not visible to naked eye</td></tr>
+      <tr data-cat="nail"><td><span class="sign-name">Pup-Tent Sign</span></td><td><span class="cat-badge cat-nail">Nail</span></td><td><span class="disease">Nail Lichen Planus</span></td><td class="description">Nail splits and elevates longitudinally with downward angulation of lateral nail edge — tent-like appearance</td></tr>
+      <tr data-cat="nail"><td><span class="sign-name">Coral Bead Sign</span></td><td><span class="cat-badge cat-nail">Nail</span></td><td><span class="disease">Multicentric Reticulohistiocytosis</span></td><td class="description">Papules arranged around nail fold resembling coral beads</td></tr>
+      <tr data-cat="malignancy"><td><span class="sign-name">Leser-Trelat Sign</span></td><td><span class="cat-badge cat-malignancy">Malignancy</span></td><td><span class="disease">Internal Malignancy (GI, lung, lymphoma)</span></td><td class="description">Sudden explosive eruption of numerous seborrhoeic keratoses, often with pruritus — paraneoplastic marker</td></tr>
+      <tr data-cat="malignancy"><td><span class="sign-name">Ugly Duckling Sign</span></td><td><span class="cat-badge cat-malignancy">Malignancy</span></td><td><span class="disease">Melanoma suspicion</span></td><td class="description">A nevus that stands out as different from the patient's other nevi — this outlier needs evaluation</td></tr>
+      <tr data-cat="malignancy"><td><span class="sign-name">Promontory Sign</span></td><td><span class="cat-badge cat-malignancy">Malignancy</span></td><td><span class="disease">Kaposi Sarcoma, Angiosarcoma</span></td><td class="description">On histopathology: small vessel protruding into an abnormal vascular space like a promontory</td></tr>
+      <tr data-cat="malignancy"><td><span class="sign-name">Toy Soldier Sign</span></td><td><span class="cat-badge cat-malignancy">Malignancy</span></td><td><span class="disease">Mycosis Fungoides (CTCL)</span></td><td class="description">Linear aggregation of neoplastic lymphocytes along dermoepidermal junction on histopathology</td></tr>
+      <tr data-cat="malignancy"><td><span class="sign-name">Hutchinson's Sign (Herpes)</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Herpes Zoster Ophthalmicus</span></td><td class="description">Vesicular/papular lesions on the tip/side of nose indicating nasociliary branch involvement — warns of corneal/eye involvement</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Darier's Sign</span></td><td><span class="cat-badge cat-other">Mast Cell</span></td><td><span class="disease">Mastocytoma, Urticaria Pigmentosa, Leukemia Cutis</span></td><td class="description">Urtication, flare, and swelling (wheal and flare) after rubbing a mastocytoma lesion — mast cell degranulation</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Dimple Sign</span><span class="alt-name">Fitzpatrick Sign</span></td><td><span class="cat-badge cat-other">Tumor</span></td><td><span class="disease">Dermatofibroma</span></td><td class="description">Dimple/indentation appears on surface of dermatofibroma when adjacent skin is pinched — tethering of overlying epidermis</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Love's Sign</span></td><td><span class="cat-badge cat-other">Tumor</span></td><td><span class="disease">Glomus Tumor</span></td><td class="description">Exact localization of intense point tenderness with a pinhead — pathognomonic of glomus tumor</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Russell's Sign</span></td><td><span class="cat-badge cat-other">Psychiatric</span></td><td><span class="disease">Bulimia Nervosa</span></td><td class="description">Crusted callosity on knuckles of dominant hand from repeated self-induced vomiting — teeth damage skin</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Matchbox Sign</span></td><td><span class="cat-badge cat-other">Psychiatric</span></td><td><span class="disease">Delusions of Parasitosis</span></td><td class="description">Patient brings matchbox/container with skin scrapings/debris insisting it contains parasites — characteristic of delusional parasitosis</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Deck-Chair Sign</span></td><td><span class="cat-badge cat-other">Other</span></td><td><span class="disease">Papulo-erythroderma of Ofuji</span></td><td class="description">Generalized erythroderma with conspicuous sparing of skin folds (axilla, groin, abdominal fold)</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Hanging Curtain Sign</span></td><td><span class="cat-badge cat-other">Other</span></td><td><span class="disease">Pityriasis Rosea</span></td><td class="description">Finer, lighter scale attached at one end folding across stretch lines — collarette scale pattern</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Scratch Sign</span><span class="alt-name">Coup d'Ongle / Besnier's Sign</span></td><td><span class="cat-badge cat-other">Other</span></td><td><span class="disease">Pityriasis Versicolor</span></td><td class="description">Barely perceptible furfuraceous scales made visible by scratching — fine scaling revealed by fingernail</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Sandwich Sign (Clinical)</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Dermatophytosis (Tinea)</span></td><td class="description">Fungi present in horny layer sandwiched between zones of orthokeratosis and parakeratosis on histology</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Kaposi-Stemmer Sign</span></td><td><span class="cat-badge cat-vasculature">Vascular</span></td><td><span class="disease">Chronic Lymphedema</span></td><td class="description">Inability to pinch or pick up a fold of skin at the base of second toe due to its thickness — positive in lymphedema</td></tr>
+      <tr data-cat="vasculature"><td><span class="sign-name">Branham's Sign</span><span class="alt-name">Nicoladoni Sign</span></td><td><span class="cat-badge cat-vasculature">Vascular</span></td><td><span class="disease">Arterio-Venous Fistula</span></td><td class="description">Heart rate slowing on manual compression of the feeding artery/fistula — Bradycardia reflex</td></tr>
+      <tr data-cat="vasculature"><td><span class="sign-name">Cullen's Sign</span></td><td><span class="cat-badge cat-vasculature">Vascular</span></td><td><span class="disease">Acute Hemorrhagic Pancreatitis, Ruptured Ectopic Pregnancy</span></td><td class="description">Periumbilical ecchymosis/bruising due to retroperitoneal hemorrhage tracking through fascial planes</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Buschke-Ollendorff Sign</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Secondary Syphilis, Cutaneous Vasculitis</span></td><td class="description">Deep dermal tenderness elicited by pinhead pressure over skin lesions</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Dory-Flop Sign</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Syphilitic Chancre</span></td><td class="description">Ulcer on prepucial skin that flips outward on foreskin retraction due to underlying button-like induration</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Butterfly Sign</span></td><td><span class="cat-badge cat-other">Other</span></td><td><span class="disease">Prurigo Nodularis, Neurodermatitis</span></td><td class="description">Sparing of mid-scapular region due to patient's inability to reach and scratch that area</td></tr>
+      <tr data-cat="metabolic"><td><span class="sign-name">Osler's Sign</span></td><td><span class="cat-badge cat-metabolic">Metabolic</span></td><td><span class="disease">Alkaptonuria (Ochronosis)</span></td><td class="description">Blue-black pigmentation in sclera near rectus muscle insertion — ochronotic deposits</td></tr>
+      <tr data-cat="metabolic"><td><span class="sign-name">Jellinek's Sign</span><span class="alt-name">Rasin's Sign</span></td><td><span class="cat-badge cat-metabolic">Metabolic</span></td><td><span class="disease">Hyperthyroidism</span></td><td class="description">Eyelid pigmentation (brownish discoloration of eyelids)</td></tr>
+      <tr data-cat="metabolic"><td><span class="sign-name">Frank's Sign</span></td><td><span class="cat-badge cat-metabolic">Metabolic</span></td><td><span class="disease">Atherosclerotic Heart Disease (risk marker)</span></td><td class="description">Diagonal crease in earlobes — associated with increased cardiovascular risk</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Nazzaro's Sign</span></td><td><span class="cat-badge cat-malignancy">Malignancy</span></td><td><span class="disease">Multiple Myeloma</span></td><td class="description">Follicular hairy hyperkeratosis on face associated with multiple myeloma</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Punshi's Sign</span></td><td><span class="cat-badge cat-other">Pigment</span></td><td><span class="disease">Vitiligo (in young women)</span></td><td class="description">Vitiligo macules turning red-pink during menstruation and reverting after — hormonal influence on vitiligo</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Rope Sign</span></td><td><span class="cat-badge cat-ctd">CTD</span></td><td><span class="disease">Interstitial Granulomatous Dermatitis (Ackerman's Syndrome)</span></td><td class="description">Thick indurated inflammatory cord-like structure extending from lateral trunk to axillae</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Wartenberg's Sign</span></td><td><span class="cat-badge cat-infectious">Infectious</span></td><td><span class="disease">Leprosy (Ulnar nerve paralysis)</span></td><td class="description">Little finger in constant abduction due to adductor digiti minimi paralysis from ulnar nerve involvement</td></tr>
+      <tr data-cat="other"><td><span class="sign-name">Meffert's Sign</span></td><td><span class="cat-badge cat-other">Other</span></td><td><span class="disease">Fordyce's Disease</span></td><td class="description">Lipstick-like mark/stain left on glass rim after consuming a hot beverage — due to sebaceous material in lips</td></tr>
+    </tbody>
+  </table>
+  <div class="no-results hidden" id="noResults">No signs found matching your search.</div>
+</div>
+<script>
+  let currentCat = 'all';
+  function filterTable() {
+    const q = document.getElementById('searchBox').value.toLowerCase();
+    const rows = document.querySelectorAll('#signsTable tbody tr');
+    let count = 0;
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      const cat = row.getAttribute('data-cat');
+      const catMatch = currentCat === 'all' || cat === currentCat;
+      const textMatch = !q || text.includes(q);
+      if (catMatch && textMatch) { row.classList.remove('hidden'); count++; }
+      else { row.classList.add('hidden'); }
+    });
+    document.getElementById('countBar').textContent = 'Showing ' + count + ' signs';
+    document.getElementById('noResults').classList.toggle('hidden', count > 0);
+  }
+  function filterCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterTable();
+  }
+</script>
+</body>
+</html>

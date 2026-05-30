@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dermatology PG Quiz Master Resource</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d1117; color: #e6edf3; min-height: 100vh; }
+  .hero { background: linear-gradient(135deg, #1a2744 0%, #0d2137 50%, #1a1a2e 100%); padding: 60px 40px; text-align: center; border-bottom: 1px solid #30363d; }
+  .hero h1 { font-size: 2.8em; font-weight: 800; background: linear-gradient(90deg, #58a6ff, #79c0ff, #a5d6ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; }
+  .hero p { font-size: 1.15em; color: #8b949e; max-width: 700px; margin: 0 auto 30px; }
+  .badge { display: inline-block; background: #21262d; border: 1px solid #30363d; border-radius: 20px; padding: 6px 16px; font-size: 0.85em; color: #58a6ff; margin: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 40px; max-width: 1400px; margin: 0 auto; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 28px; transition: all 0.3s; text-decoration: none; color: inherit; display: block; position: relative; overflow: hidden; }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); }
+  .card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+  .card-icon { font-size: 2.5em; margin-bottom: 14px; }
+  .card h2 { font-size: 1.25em; font-weight: 700; color: #f0f6fc; margin-bottom: 8px; }
+  .card p { font-size: 0.9em; color: #8b949e; line-height: 1.6; margin-bottom: 14px; }
+  .card .count { font-size: 0.82em; color: var(--accent); font-weight: 600; background: rgba(88,166,255,0.08); padding: 4px 10px; border-radius: 12px; display: inline-block; }
+  .footer { text-align: center; padding: 30px; color: #484f58; border-top: 1px solid #21262d; font-size: 0.85em; }
+  .stats { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; padding: 20px 40px; border-bottom: 1px solid #21262d; background: #161b22; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 2em; font-weight: 800; color: #58a6ff; }
+  .stat-label { font-size: 0.8em; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px; }
+  a { text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>🩺 Dermatology PG Quiz Master Resource</h1>
+  <p>Comprehensive collection of eponyms, named signs, acronyms, mnemonics, and buzzwords for postgraduate dermatology examination preparation</p>
+  <div>
+    <span class="badge">DNB Dermatology</span>
+    <span class="badge">MD Dermatology</span>
+    <span class="badge">NEET PG</span>
+    <span class="badge">USMLE Step 2/3</span>
+    <span class="badge">Board Exams</span>
+  </div>
+</div>
+<div class="stats">
+  <div class="stat"><div class="stat-num">80+</div><div class="stat-label">Clinical Signs</div></div>
+  <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Dermoscopy Signs</div></div>
+  <div class="stat"><div class="stat-num">45+</div><div class="stat-label">Food Eponyms</div></div>
+  <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Animal Eponyms</div></div>
+  <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Histo Patterns</div></div>
+  <div class="stat"><div class="stat-num">180+</div><div class="stat-label">Acronyms</div></div>
+  <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Mnemonics</div></div>
+  <div class="stat"><div class="stat-num">60+</div><div class="stat-label">Named Syndromes</div></div>
+</div>
+<div class="grid">
+  <a href="01_clinical_signs.html" class="card" style="--accent:#58a6ff">
+    <div class="card-icon">🔍</div>
+    <h2>Clinical Eponymous Signs</h2>
+    <p>Named clinical signs across all dermatology conditions — Nikolsky, Auspitz, Darier, Gottron, Hutchinson, and 75+ more with diseases and descriptions.</p>
+    <span class="count">80+ Signs</span>
+  </a>
+  <a href="02_dermoscopy_signs.html" class="card" style="--accent:#3fb950">
+    <div class="card-icon">🔬</div>
+    <h2>Dermoscopy & Trichoscopy Signs</h2>
+    <p>Named metaphoric terminologies in dermoscopy, trichoscopy, and onychoscopy — Blue-white veil, Starburst, Exclamation mark hair, and 100+ more.</p>
+    <span class="count">100+ Signs</span>
+  </a>
+  <a href="03_histopathology_patterns.html" class="card" style="--accent:#f78166">
+    <div class="card-icon">🧫</div>
+    <h2>Histopathology Named Patterns</h2>
+    <p>Classic dermatopathology appearances — Saw-tooth, Church spire, Onion skin, Tombstone, Spaghetti & meatball, Storiform, and 35+ more.</p>
+    <span class="count">40+ Patterns</span>
+  </a>
+  <a href="04_food_animal_eponyms.html" class="card" style="--accent:#e3b341">
+    <div class="card-icon">🍓</div>
+    <h2>Food, Fruit & Animal Eponyms</h2>
+    <p>Colorful descriptive eponyms — Apple jelly nodules, Spaghetti & meatballs, Blueberry muffin baby, Leonine facies, Toad skin, and 90+ more.</p>
+    <span class="count">95+ Eponyms</span>
+  </a>
+  <a href="05_acronyms.html" class="card" style="--accent:#a371f7">
+    <div class="card-icon">📋</div>
+    <h2>Acronyms & Abbreviations</h2>
+    <p>Complete guide to dermatology acronyms — disease names (DRESS, AGEP, LEOPARD), procedures (PUVA, MOHS, PDT), drugs, and documentation shorthands.</p>
+    <span class="count">180+ Terms</span>
+  </a>
+  <a href="06_mnemonics.html" class="card" style="--accent:#79c0ff">
+    <div class="card-icon">🧠</div>
+    <h2>Mnemonics & Memory Aids</h2>
+    <p>High-yield exam mnemonics — ABCDEs of melanoma, 6 Ps of LP, ROSE Path for Behçet's, differentials mnemonics, and 50+ more.</p>
+    <span class="count">50+ Mnemonics</span>
+  </a>
+  <a href="07_named_syndromes.html" class="card" style="--accent:#ff7b72">
+    <div class="card-icon">🧬</div>
+    <h2>Named Syndromes & Genodermatoses</h2>
+    <p>Eponymous syndromes, genodermatoses, and paraneoplastic conditions — Cowden, Muir-Torre, Netherton, Bloom, LEOPARD, and 60+ more with inheritance and features.</p>
+    <span class="count">60+ Syndromes</span>
+  </a>
+  <a href="08_quick_quiz.html" class="card" style="--accent:#f0883e">
+    <div class="card-icon">⚡</div>
+    <h2>Quick Quiz Mode</h2>
+    <p>Interactive quiz to test your knowledge of signs, eponyms, and buzzwords. Randomized questions with instant answers. Great last-minute revision tool.</p>
+    <span class="count">Interactive</span>
+  </a>
+</div>
+<div class="footer">
+  <p>Compiled from PMC/NIH open-access journals · IJDVL · Indian Dermatology Online Journal · Dermatoscopes.com</p>
+  <p style="margin-top:8px">For postgraduate examination preparation only | Last updated: May 2026</p>
+</div>
+</body>
+</html>

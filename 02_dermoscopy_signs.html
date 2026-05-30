@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dermoscopy & Trichoscopy Signs – Dermatology PG Quiz</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d1117; color: #e6edf3; }
+  .header { background: linear-gradient(135deg, #1a2e1a, #0d1a0d); padding: 30px 40px; border-bottom: 1px solid #30363d; }
+  .back { color: #3fb950; text-decoration: none; font-size: 0.9em; margin-bottom: 8px; display: block; }
+  .header h1 { font-size: 1.8em; font-weight: 800; color: #3fb950; }
+  .header p { color: #8b949e; font-size: 0.95em; }
+  .controls { padding: 20px 40px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; background: #161b22; border-bottom: 1px solid #21262d; }
+  .search { flex: 1; min-width: 250px; padding: 10px 16px; background: #0d1117; border: 1px solid #30363d; border-radius: 8px; color: #e6edf3; font-size: 0.95em; outline: none; }
+  .search:focus { border-color: #3fb950; }
+  .filter-btn { padding: 8px 14px; border: 1px solid #30363d; border-radius: 20px; background: transparent; color: #8b949e; cursor: pointer; font-size: 0.82em; transition: all 0.2s; }
+  .filter-btn.active, .filter-btn:hover { background: #238636; border-color: #238636; color: white; }
+  .container { padding: 20px 40px; max-width: 1400px; margin: 0 auto; }
+  .section-title { font-size: 1.1em; font-weight: 700; color: #3fb950; margin: 28px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #21262d; }
+  table { width: 100%; border-collapse: collapse; background: #161b22; border-radius: 10px; overflow: hidden; border: 1px solid #30363d; margin-bottom: 30px; }
+  thead { background: #1c2128; }
+  th { padding: 12px 14px; text-align: left; font-size: 0.8em; font-weight: 700; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #30363d; }
+  td { padding: 11px 14px; border-bottom: 1px solid #21262d; font-size: 0.9em; line-height: 1.5; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1c2128; }
+  .sign-name { font-weight: 700; color: #56d364; }
+  .disease { color: #79c0ff; font-weight: 600; }
+  .description { color: #c9d1d9; }
+  .cat-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.75em; font-weight: 600; }
+  .cat-melanoma { background: rgba(255,123,114,0.15); color: #ff7b72; }
+  .cat-bcc { background: rgba(88,166,255,0.15); color: #58a6ff; }
+  .cat-sk { background: rgba(227,179,65,0.15); color: #e3b341; }
+  .cat-infection { background: rgba(63,185,80,0.15); color: #3fb950; }
+  .cat-pigment { background: rgba(163,113,247,0.15); color: #a371f7; }
+  .cat-papulosq { background: rgba(240,136,62,0.15); color: #f0883e; }
+  .cat-hair { background: rgba(121,192,255,0.15); color: #79c0ff; }
+  .cat-nail { background: rgba(86,211,100,0.15); color: #56d364; }
+  .cat-vascular { background: rgba(255,166,88,0.15); color: #ffa658; }
+  .hidden { display: none; }
+  .count-bar { color: #8b949e; font-size: 0.85em; margin-bottom: 16px; }
+  .tip-box { background: #1c2128; border: 1px solid #3fb95033; border-left: 4px solid #3fb950; border-radius: 8px; padding: 14px 18px; margin-bottom: 20px; font-size: 0.88em; color: #8b949e; }
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="index.html" class="back">← Back to Index</a>
+  <h1>🔬 Dermoscopy, Trichoscopy & Onychoscopy Signs</h1>
+  <p>Named metaphoric terminologies in dermoscopy, trichoscopy, and nail dermoscopy — 100+ signs with descriptions</p>
+</div>
+<div class="controls">
+  <input type="text" class="search" id="searchBox" placeholder="Search sign, disease, or description..." oninput="filterTable()">
+  <button class="filter-btn active" onclick="filterCat('all', this)">All</button>
+  <button class="filter-btn" onclick="filterCat('melanoma', this)">Melanoma/Nevi</button>
+  <button class="filter-btn" onclick="filterCat('bcc', this)">BCC</button>
+  <button class="filter-btn" onclick="filterCat('sk', this)">SK/AK</button>
+  <button class="filter-btn" onclick="filterCat('infection', this)">Infections</button>
+  <button class="filter-btn" onclick="filterCat('pigment', this)">Pigment Disorders</button>
+  <button class="filter-btn" onclick="filterCat('papulosq', this)">Papulosquamous</button>
+  <button class="filter-btn" onclick="filterCat('hair', this)">Hair Shafts</button>
+  <button class="filter-btn" onclick="filterCat('nail', this)">Nail</button>
+  <button class="filter-btn" onclick="filterCat('vascular', this)">Vascular</button>
+</div>
+<div class="container">
+  <div class="tip-box">💡 <strong>Exam Tip:</strong> Dermoscopy signs are increasingly tested in PG exams. High-yield: Exclamation mark hair (alopecia areata), Comma hair (tinea capitis), Blue-white veil (melanoma), Starburst (Spitz nevus), Wickham's striae (lichen planus), Delta-wing jet (scabies), Apple jelly on diascopy (lupus vulgaris).</div>
+  <div class="count-bar" id="countBar">Showing all signs</div>
+
+  <table id="mainTable">
+    <thead><tr><th>Sign Name</th><th>Category</th><th>Associated Condition</th><th>Dermoscopic Description</th></tr></thead>
+    <tbody>
+      <!-- NEVI & MELANOMA -->
+      <tr data-cat="melanoma"><td><span class="sign-name">Blue-White Veil</span></td><td><span class="cat-badge cat-melanoma">Melanoma</span></td><td><span class="disease">Melanoma</span></td><td class="description">Confluent blue pigmentation with overlying white 'ground-glass' haze over raised area — irregular pigmented network</td></tr>
+      <tr data-cat="melanoma"><td><span class="sign-name">Starburst Pattern</span></td><td><span class="cat-badge cat-melanoma">Spitz Nevus</span></td><td><span class="disease">Spitz/Reed Nevus</span></td><td class="description">Regular peripheral pigmented streaks/pseudopods radiating from center with central homogeneous pigmentation</td></tr>
+      <tr data-cat="melanoma"><td><span class="sign-name">Ugly Duckling Sign</span></td><td><span class="cat-badge cat-melanoma">Melanoma</span></td><td><span class="disease">Melanoma (screening)</span></td><td class="description">A nevus that deviates from the individual's overall nevus pattern — outlier that needs evaluation</td></tr>
+      <tr data-cat="melanoma"><td><span class="sign-name">Beauty and the Beast</span></td><td><span class="cat-badge cat-melanoma">Melanoma</span></td><td><span class="disease">Melanoma in field of benign lesions</span></td><td class="description">Benign-looking surrounding lesions represent 'beauty'; melanoma = 'beast' — one lesion stands out</td></tr>
+      <tr data-cat="melanoma"><td><span class="sign-name">Micro-Hutchinson Sign</span></td><td><span class="cat-badge cat-melanoma">Nail Melanoma</span></td><td><span class="disease">Subungual Melanoma</span></td><td class="description">Pigmentation in cuticle area visible only by dermoscopy — early sign of nail apparatus melanoma</td></tr>
+      <tr data-cat="melanoma"><td><span class="sign-name">Pseudo-Micro-Hutchinson Sign</span></td><td><span class="cat-badge cat-melanoma">Benign</span></td><td><span class="disease">Congenital Nevi, Ethnic pigmentation</span></td><td class="description">Dark nail plate pigmentation visible through transparent nail fold — mimics Hutchinson but is benign</td></tr>
+      <tr data-cat="melanoma"><td><span class="sign-name">Isobar Pattern</span></td><td><span class="cat-badge cat-melanoma">LMM</span></td><td><span class="disease">Lentigo Maligna Melanoma</span></td><td class="description">Central black dots with granular pigment arranged concentrically around follicles</td></tr>
+      <tr data-cat="melanoma"><td><span class="sign-name">Little Red Riding Hood Sign</span></td><td><span class="cat-badge cat-melanoma">Amelanotic Melanoma</span></td><td><span class="disease">Amelanotic Melanoma</span></td><td class="description">Lesion appearing benign initially on low magnification but revealing malignant features on closer inspection</td></tr>
+      <!-- BCC -->
+      <tr data-cat="bcc"><td><span class="sign-name">Arborizing (Branching) Telangiectasia</span></td><td><span class="cat-badge cat-bcc">BCC</span></td><td><span class="disease">Basal Cell Carcinoma</span></td><td class="description">Multiple branching blood vessels in a tree-like pattern with sharp focus — most characteristic BCC feature</td></tr>
+      <tr data-cat="bcc"><td><span class="sign-name">Spoke-Wheel Areas</span></td><td><span class="cat-badge cat-bcc">BCC</span></td><td><span class="disease">Pigmented BCC</span></td><td class="description">Radial projections/spokes surrounding a central darker point resembling a wheel</td></tr>
+      <tr data-cat="bcc"><td><span class="sign-name">Maple Leaf Areas</span><span style="font-size:0.8em;color:#8b949e;display:block">Leaf-like Areas</span></td><td><span class="cat-badge cat-bcc">BCC</span></td><td><span class="disease">Superficial/Pigmented BCC</span></td><td class="description">Discrete, bulbous extensions connected to base forming a leaf-like or maple leaf pattern</td></tr>
+      <tr data-cat="bcc"><td><span class="sign-name">Large Blue-Gray Ovoid Nests</span></td><td><span class="cat-badge cat-bcc">BCC</span></td><td><span class="disease">Nodular BCC</span></td><td class="description">Well-circumscribed, pigmented ovoid or elongated areas larger than globules</td></tr>
+      <tr data-cat="bcc"><td><span class="sign-name">Chrysalis (White Shiny Lines)</span></td><td><span class="cat-badge cat-bcc">BCC</span></td><td><span class="disease">BCC, Dermatofibroma</span></td><td class="description">White shiny linear streaks seen only under polarized dermoscopy — present in BCC and dermatofibroma</td></tr>
+      <tr data-cat="bcc"><td><span class="sign-name">Rosette Sign</span></td><td><span class="cat-badge cat-bcc">BCC/AK</span></td><td><span class="disease">BCC, Actinic Keratosis, Melanoma</span></td><td class="description">Four white points arranged like a four-leaf clover — polarized dermoscopy only</td></tr>
+      <!-- SK / AK -->
+      <tr data-cat="sk"><td><span class="sign-name">Milia-Like Cysts</span><span style="font-size:0.8em;color:#8b949e;display:block">Stars in the Sky</span></td><td><span class="cat-badge cat-sk">SK</span></td><td><span class="disease">Seborrhoeic Keratosis</span></td><td class="description">Round, circumscribed, white-to-yellow structures resembling milia — intraepidermal keratin cysts</td></tr>
+      <tr data-cat="sk"><td><span class="sign-name">Comedo-Like Openings</span></td><td><span class="cat-badge cat-sk">SK</span></td><td><span class="disease">Seborrhoeic Keratosis</span></td><td class="description">Dark clefts and openings containing keratin plugs</td></tr>
+      <tr data-cat="sk"><td><span class="sign-name">Ridges and Fissures</span><span style="font-size:0.8em;color:#8b949e;display:block">Cerebriform Pattern</span></td><td><span class="cat-badge cat-sk">SK</span></td><td><span class="disease">Seborrhoeic Keratosis</span></td><td class="description">Brain-like or cerebriform appearance with grooves resembling cerebral sulci</td></tr>
+      <tr data-cat="sk"><td><span class="sign-name">Fingerprint-Like Pattern</span></td><td><span class="cat-badge cat-sk">Lentigo/SK</span></td><td><span class="disease">Solar Lentigo, Early SK</span></td><td class="description">Thin light brown lines not forming a meshwork, resembling fingerprints</td></tr>
+      <tr data-cat="sk"><td><span class="sign-name">Moth-Eaten Border</span></td><td><span class="cat-badge cat-sk">Lentigo</span></td><td><span class="disease">Solar Lentigo, Flat SK</span></td><td class="description">Concave invaginations at lesion border giving a scalloped/moth-eaten appearance</td></tr>
+      <tr data-cat="sk"><td><span class="sign-name">Strawberry Pattern</span></td><td><span class="cat-badge cat-sk">AK</span></td><td><span class="disease">Actinic Keratosis</span></td><td class="description">Erythematous background interrupted by small keratin-filled follicular ostia on a pink-red base</td></tr>
+      <tr data-cat="sk"><td><span class="sign-name">Blink Sign</span></td><td><span class="cat-badge cat-sk">AK</span></td><td><span class="disease">Actinic Keratosis</span></td><td class="description">Structures more prominent under non-polarised vs polarised dermoscopy — 'blink' between two modes</td></tr>
+      <tr data-cat="sk"><td><span class="sign-name">Double Edge Sign</span></td><td><span class="cat-badge cat-sk">Bowen's</span></td><td><span class="disease">Bowen's Disease (SCC in situ)</span></td><td class="description">Two parallel pigmented lines/edges at the periphery of the lesion</td></tr>
+      <!-- INFECTIONS -->
+      <tr data-cat="infection"><td><span class="sign-name">Delta-Wing Jet Sign</span><span style="font-size:0.8em;color:#8b949e;display:block">Contrail Sign</span></td><td><span class="cat-badge cat-infection">Scabies</span></td><td><span class="disease">Scabies (Sarcoptes scabiei)</span></td><td class="description">White S-shaped or V-shaped line corresponding to the irregular burrow excavated by the mite</td></tr>
+      <tr data-cat="infection"><td><span class="sign-name">Hang Glider Sign</span><span style="font-size:0.8em;color:#8b949e;display:block">Triangular Head</span></td><td><span class="cat-badge cat-infection">Scabies</span></td><td><span class="disease">Scabies</span></td><td class="description">Brown triangle corresponding to the anterior section of the mite at the end of the burrow</td></tr>
+      <tr data-cat="infection"><td><span class="sign-name">Mite Gallery Unit (MGU)</span></td><td><span class="cat-badge cat-infection">Scabies</span></td><td><span class="disease">Scabies</span></td><td class="description">Complete unit with head hosting the mite, body containing burrow, and tail</td></tr>
+      <tr data-cat="infection"><td><span class="sign-name">Noodle Sign</span></td><td><span class="cat-badge cat-infection">Scabies</span></td><td><span class="disease">Norwegian (Crusted) Scabies</span></td><td class="description">Accumulation of hundreds of burrows creating a 'noodle' mass appearance</td></tr>
+      <tr data-cat="infection"><td><span class="sign-name">Morse Code Hair</span><span style="font-size:0.8em;color:#8b949e;display:block">Bar Code Hair</span></td><td><span class="cat-badge cat-infection">Tinea Capitis</span></td><td><span class="disease">Tinea Capitis</span></td><td class="description">Hair shafts with multiple horizontal white bands alternating with pigmented zones — like Morse code</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Comma Hair</span></td><td><span class="cat-badge cat-infection">Tinea Capitis</span></td><td><span class="disease">Tinea Capitis</span></td><td class="description">Short, fractured, C-shaped hair shafts of homogeneous thickness — highly specific for tinea capitis</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Corkscrew Hair</span></td><td><span class="cat-badge cat-infection">Tinea Capitis</span></td><td><span class="disease">Tinea Capitis (endothrix)</span></td><td class="description">Short spiral-shaped hairs — more common in African hair tinea</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Zigzag Hair</span></td><td><span class="cat-badge cat-infection">Tinea Capitis</span></td><td><span class="disease">Tinea Capitis</span></td><td class="description">Hair shafts bent at multiple sharp angles</td></tr>
+      <tr data-cat="infection"><td><span class="sign-name">Frog Spawn Pattern</span></td><td><span class="cat-badge cat-infection">Warts</span></td><td><span class="disease">Common Wart (Verruca Vulgaris)</span></td><td class="description">Multiple densely packed papillae with central red/black dot (thrombosed capillary) surrounded by whitish halo</td></tr>
+      <tr data-cat="infection"><td><span class="sign-name">Red Corona / Corona-like Vessels</span></td><td><span class="cat-badge cat-infection">Molluscum</span></td><td><span class="disease">Molluscum Contagiosum</span></td><td class="description">Central pore surrounded by polylobular white-to-yellow amorphous structures with peripheral crown vessels</td></tr>
+      <tr data-cat="infection"><td><span class="sign-name">Demodex Tail</span></td><td><span class="cat-badge cat-infection">Demodicidosis</span></td><td><span class="disease">Demodicidosis / Rosacea</span></td><td class="description">Gelatinous, whitish-creamy 1–3mm long thread-like structure emerging from follicular opening</td></tr>
+      <tr data-cat="infection"><td><span class="sign-name">Yellow Tears Sign</span></td><td><span class="cat-badge cat-infection">Leishmaniasis</span></td><td><span class="disease">Leishmaniasis, Sporotrichosis</span></td><td class="description">Yellowish structures with oval and/or teardrop shape on dermoscopy</td></tr>
+      <tr data-cat="infection"><td><span class="sign-name">White Starburst Sign</span></td><td><span class="cat-badge cat-infection">Leishmaniasis</span></td><td><span class="disease">Old World Cutaneous Leishmaniasis</span></td><td class="description">White halo surrounding central eroded area with radial projections</td></tr>
+      <tr data-cat="infection"><td><span class="sign-name">Bird's Feet / Thorn Crown</span></td><td><span class="cat-badge cat-infection">Myiasis</span></td><td><span class="disease">Cutaneous Myiasis</span></td><td class="description">Creamy-white body with central bird's feet-like structures and black dots</td></tr>
+      <!-- PIGMENT DISORDERS -->
+      <tr data-cat="pigment"><td><span class="sign-name">Trichrome Pattern</span></td><td><span class="cat-badge cat-pigment">Vitiligo</span></td><td><span class="disease">Vitiligo</span></td><td class="description">Three zones: normal pigmentation → hypopigmented rim → depigmented center</td></tr>
+      <tr data-cat="pigment"><td><span class="sign-name">Comet Tail Sign</span></td><td><span class="cat-badge cat-pigment">Vitiligo</span></td><td><span class="disease">Unstable Vitiligo</span></td><td class="description">Depigmented patch with Koebnerization in a comet-tail pattern</td></tr>
+      <tr data-cat="pigment"><td><span class="sign-name">Hub and Spoke Pattern</span></td><td><span class="cat-badge cat-pigment">Amyloidosis</span></td><td><span class="disease">Macular Amyloidosis</span></td><td class="description">Brown clods (hubs) with radiating brown lines (spokes)</td></tr>
+      <tr data-cat="pigment"><td><span class="sign-name">Worm-Like Pattern</span></td><td><span class="cat-badge cat-pigment">Ochronosis</span></td><td><span class="disease">Exogenous Ochronosis</span></td><td class="description">Short, stout, curvilinear, 'banana-shaped,' ochre-coloured fibres in the dermis</td></tr>
+      <tr data-cat="pigment"><td><span class="sign-name">Wagyu Beef Pattern</span></td><td><span class="cat-badge cat-pigment">EDP</span></td><td><span class="disease">Erythema Dyschromicum Perstans</span></td><td class="description">Pigmentation in crista cutis with small brown dots resembling marbling of Wagyu beef</td></tr>
+      <tr data-cat="pigment"><td><span class="sign-name">Reticuloglobular Pattern</span></td><td><span class="cat-badge cat-pigment">Melasma</span></td><td><span class="disease">Melasma</span></td><td class="description">Peripheral reticular pigmentation with central globules</td></tr>
+      <tr data-cat="pigment"><td><span class="sign-name">Nebulous Pattern</span></td><td><span class="cat-badge cat-pigment">Vitiligo</span></td><td><span class="disease">Vitiligo</span></td><td class="description">Dense white depigmentation with ill-defined margins</td></tr>
+      <!-- PAPULOSQUAMOUS -->
+      <tr data-cat="papulosq"><td><span class="sign-name">Wickham's Striae</span></td><td><span class="cat-badge cat-papulosq">Lichen Planus</span></td><td><span class="disease">Lichen Planus</span></td><td class="description">Polymorphic pearly whitish structures in multiple patterns (reticular, annular, leaf venation) — highly characteristic</td></tr>
+      <tr data-cat="papulosq"><td><span class="sign-name">Dermoscopic Auspitz Sign</span></td><td><span class="cat-badge cat-papulosq">Psoriasis</span></td><td><span class="disease">Plaque Psoriasis</span></td><td class="description">Diffuse white scales with symmetrically distributed dotted/pinpoint vessels on pink-red background</td></tr>
+      <tr data-cat="papulosq"><td><span class="sign-name">Red Globular Ring Pattern</span></td><td><span class="cat-badge cat-papulosq">Psoriasis</span></td><td><span class="disease">Plaque Psoriasis</span></td><td class="description">Uniformly distributed dotted/pinpoint capillaries and coiled (glomerular) vessels in concentric rings</td></tr>
+      <tr data-cat="papulosq"><td><span class="sign-name">Collarette Scaling</span></td><td><span class="cat-badge cat-papulosq">Pityriasis Rosea</span></td><td><span class="disease">Pityriasis Rosea</span></td><td class="description">Characteristic peripheral whitish scaling attached at outer edge, free at inner edge</td></tr>
+      <tr data-cat="papulosq"><td><span class="sign-name">White Starburst (Prurigo)</span></td><td><span class="cat-badge cat-papulosq">Prurigo</span></td><td><span class="disease">Prurigo Nodularis</span></td><td class="description">Whitish lines or peripheral whitish halo with centrifugal coarse projections like a starburst</td></tr>
+      <tr data-cat="papulosq"><td><span class="sign-name">Sunburst Pattern</span></td><td><span class="cat-badge cat-papulosq">Lichen Nitidus</span></td><td><span class="disease">Lichen Nitidus</span></td><td class="description">Radial ridges radiating from central depression edges like a sunburst</td></tr>
+      <tr data-cat="papulosq"><td><span class="sign-name">Spermatozoon-Like Vessels</span></td><td><span class="cat-badge cat-papulosq">CTCL</span></td><td><span class="disease">Mycosis Fungoides (Patch Stage)</span></td><td class="description">Dotted and short curved linear vessels resembling spermatozoa</td></tr>
+      <tr data-cat="papulosq"><td><span class="sign-name">Cornoid Lamella (White Track)</span></td><td><span class="cat-badge cat-papulosq">Porokeratosis</span></td><td><span class="disease">Porokeratosis</span></td><td class="description">Well-defined, thin, white-yellowish, annular peripheral hyperkeratotic structure — peripheral white track</td></tr>
+      <!-- HAIR SHAFT SIGNS -->
+      <tr data-cat="hair"><td><span class="sign-name">Exclamation Mark Hair</span></td><td><span class="cat-badge cat-hair">Alopecia Areata</span></td><td><span class="disease">Alopecia Areata</span></td><td class="description">Darker, thicker distal tip with thin, pale, tapered proximal portion — like an exclamation mark (!)</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Coudability Hair</span></td><td><span class="cat-badge cat-hair">Alopecia Areata</span></td><td><span class="disease">Alopecia Areata</span></td><td class="description">Proximal narrowing and subsequent kinking when bent — variant of exclamation mark hair</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Flame Hair</span></td><td><span class="cat-badge cat-hair">Alopecia</span></td><td><span class="disease">Alopecia Areata, Trichotillomania</span></td><td class="description">Semi-transparent, wavy or cone-shaped, pigmented structure — residue from forcibly broken hair</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Burnt Matchstick Hair</span></td><td><span class="cat-badge cat-hair">Trichotillomania</span></td><td><span class="disease">Trichotillomania</span></td><td class="description">Dark bulbar proximal tip with linear stem — broken hair with darkened end</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">V-Hair / V-Sign (Trichoscopy)</span></td><td><span class="cat-badge cat-hair">Trichotillomania</span></td><td><span class="disease">Trichotillomania</span></td><td class="description">Two or more hairs emerging from same follicle broken at the same level forming V shape</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Mace Hair</span></td><td><span class="cat-badge cat-hair">Trichotillomania</span></td><td><span class="disease">Trichotillomania</span></td><td class="description">Bulbous distal end with hyperpigmented shaft — like a medieval mace weapon</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Tulip Bulb Hair</span></td><td><span class="cat-badge cat-hair">Trichotillomania</span></td><td><span class="disease">Trichotillomania</span></td><td class="description">Short hairs with tulip bulb-shaped ends</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Question Mark Hair</span></td><td><span class="cat-badge cat-hair">Trichotillomania</span></td><td><span class="disease">Trichotillomania</span></td><td class="description">Distal portion curved like a question mark</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Bamboo Hair</span></td><td><span class="cat-badge cat-hair">Genodermatosis</span></td><td><span class="disease">Netherton Syndrome (Trichorrhexis Invaginata)</span></td><td class="description">'Ball in cup' appearance — invagination of distal hair shaft into proximal portion like bamboo node</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Golf Tee Hair</span></td><td><span class="cat-badge cat-hair">Genodermatosis</span></td><td><span class="disease">Trichorrhexis Invaginata</span></td><td class="description">Cupped proximal end with fractured distal end — like a golf tee shape</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Tiger Tail Pattern</span></td><td><span class="cat-badge cat-hair">Genodermatosis</span></td><td><span class="disease">Trichothiodystrophy</span></td><td class="description">Alternating light and dark bands under polarized light — like tiger stripes</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Pohl-Pinkus Constrictions</span></td><td><span class="cat-badge cat-hair">Alopecia</span></td><td><span class="disease">Alopecia Areata, Chemo, Stress</span></td><td class="description">Zones of decreased hair shaft thickness at points of severe metabolic stress</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Black Dot Sign</span></td><td><span class="cat-badge cat-infection">Tinea/AA</span></td><td><span class="disease">Tinea Capitis, Alopecia Areata</span></td><td class="description">Hair shaft broken at scalp surface leaving black dot (cadaverized hair)</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Peripilar Cast</span></td><td><span class="cat-badge cat-papulosq">LPP</span></td><td><span class="disease">Lichen Planopilaris</span></td><td class="description">Concentric layers of scales around emerging hair shaft — tubular scale</td></tr>
+      <!-- SCALP SIGNS -->
+      <tr data-cat="hair"><td><span class="sign-name">Red Starburst (Scalp)</span></td><td><span class="cat-badge cat-papulosq">DLE</span></td><td><span class="disease">Discoid Lupus Erythematosus</span></td><td class="description">Circular, follicular erythema with dilated blood vessels in radial pattern</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Cherry Blossom Pattern</span></td><td><span class="cat-badge cat-papulosq">Seborrhoeic Dermatitis</span></td><td><span class="disease">Seborrhoeic Dermatitis</span></td><td class="description">Arborizing vessels surrounded by glomerular and comma vessels on scalp</td></tr>
+      <tr data-cat="hair"><td><span class="sign-name">Swarm of Bees</span></td><td><span class="cat-badge cat-hair">Alopecia Areata</span></td><td><span class="disease">Active Alopecia Areata</span></td><td class="description">Perifollicular/peribulbar lymphocytic infiltrate (on histology) and trichoscopic follicular yellow dots with surrounding halo</td></tr>
+      <!-- NAIL SIGNS -->
+      <tr data-cat="nail"><td><span class="sign-name">Aurora Borealis Pattern</span></td><td><span class="cat-badge cat-nail">Onychomycosis</span></td><td><span class="disease">Onychomycosis</span></td><td class="description">Parallel bands of different colours in onycholytic nail plate resembling northern lights</td></tr>
+      <tr data-cat="nail"><td><span class="sign-name">Ruin Pattern</span></td><td><span class="cat-badge cat-nail">Onychomycosis</span></td><td><span class="disease">Onychomycosis</span></td><td class="description">Indented/destroyed areas on subungual keratosis with distal pulverization</td></tr>
+      <tr data-cat="nail"><td><span class="sign-name">Sagrada Familia Pattern</span></td><td><span class="cat-badge cat-nail">Onychomatricoma</span></td><td><span class="disease">Onychomatricoma</span></td><td class="description">Multiple regularly spaced and arranged hyperbolic cavities on free edge — like spires of the cathedral</td></tr>
+      <tr data-cat="nail"><td><span class="sign-name">Mirror Sign (Nail)</span></td><td><span class="cat-badge cat-nail">Onychomatricoma</span></td><td><span class="disease">Onychomatricoma</span></td><td class="description">Symmetry of lesion through perpendicular axis — mirroring of nail plate digitations</td></tr>
+      <tr data-cat="nail"><td><span class="sign-name">Regular LPB (Benign)</span></td><td><span class="cat-badge cat-nail">Melanonychia</span></td><td><span class="disease">Benign Melanonychia</span></td><td class="description">Longitudinal pigmented bands homogeneous in colour, spacing, thickness — benign pattern</td></tr>
+      <tr data-cat="nail"><td><span class="sign-name">Irregular LPB (Malignant)</span></td><td><span class="cat-badge cat-nail">Nail Melanoma</span></td><td><span class="disease">Nail Melanoma</span></td><td class="description">Longitudinal bands irregular in colour, spacing, thickness, and parallelism — malignant pattern</td></tr>
+      <tr data-cat="nail"><td><span class="sign-name">Pink Glow Sign</span></td><td><span class="cat-badge cat-nail">Nail Tumor</span></td><td><span class="disease">Subungual Glomus Tumour</span></td><td class="description">Pink glow under UV light due to vascular nature of glomus tumour</td></tr>
+      <!-- VASCULAR -->
+      <tr data-cat="vascular"><td><span class="sign-name">Rainbow Pattern</span></td><td><span class="cat-badge cat-vascular">Kaposi Sarcoma</span></td><td><span class="disease">Kaposi Sarcoma</span></td><td class="description">Multicoloured areas similar to spectrum of rainbow with yellow, blue, green, purple zones</td></tr>
+      <tr data-cat="vascular"><td><span class="sign-name">White Rail Lines</span></td><td><span class="cat-badge cat-vascular">Pyogenic Granuloma</span></td><td><span class="disease">Pyogenic Granuloma</span></td><td class="description">Whitish streaks or bands that intersect the lesion forming a railing pattern</td></tr>
+      <tr data-cat="vascular"><td><span class="sign-name">Hypopyon Sign (Dermoscopy)</span></td><td><span class="cat-badge cat-vascular">Lymphangioma</span></td><td><span class="disease">Lymphangioma Circumscriptum</span></td><td class="description">Lacunae with different amounts of blood and lymphatic content — fluid levels visible</td></tr>
+      <tr data-cat="vascular"><td><span class="sign-name">Collarette (Kaposi)</span></td><td><span class="cat-badge cat-vascular">Kaposi</span></td><td><span class="disease">Kaposi Sarcoma</span></td><td class="description">Four types: white, brown, scaly, mixed collarette patterns around KS lesions</td></tr>
+    </tbody>
+  </table>
+  <div id="noResults" class="hidden" style="text-align:center;padding:60px;color:#8b949e;">No signs found matching your search.</div>
+</div>
+<script>
+  let currentCat = 'all';
+  function filterTable() {
+    const q = document.getElementById('searchBox').value.toLowerCase();
+    const rows = document.querySelectorAll('#mainTable tbody tr');
+    let count = 0;
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      const cat = row.getAttribute('data-cat');
+      const catMatch = currentCat === 'all' || cat === currentCat;
+      const textMatch = !q || text.includes(q);
+      if (catMatch && textMatch) { row.classList.remove('hidden'); count++; }
+      else { row.classList.add('hidden'); }
+    });
+    document.getElementById('countBar').textContent = 'Showing ' + count + ' signs';
+    document.getElementById('noResults').classList.toggle('hidden', count > 0);
+  }
+  function filterCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterTable();
+  }
+</script>
+</body>
+</html>

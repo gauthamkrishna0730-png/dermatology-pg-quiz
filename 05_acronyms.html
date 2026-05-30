@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acronyms & Abbreviations – Dermatology PG Quiz</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',Arial,sans-serif; background:#0d1117; color:#e6edf3; }
+  .header { background:linear-gradient(135deg,#1e1a2d,#0d0d1a); padding:30px 40px; border-bottom:1px solid #30363d; }
+  .back { color:#a371f7; text-decoration:none; font-size:0.9em; margin-bottom:8px; display:block; }
+  .header h1 { font-size:1.8em; font-weight:800; color:#a371f7; }
+  .header p { color:#8b949e; font-size:0.95em; }
+  .controls { padding:20px 40px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; background:#161b22; border-bottom:1px solid #21262d; }
+  .search { flex:1; min-width:250px; padding:10px 16px; background:#0d1117; border:1px solid #30363d; border-radius:8px; color:#e6edf3; font-size:0.95em; outline:none; }
+  .search:focus { border-color:#a371f7; }
+  .filter-btn { padding:8px 14px; border:1px solid #30363d; border-radius:20px; background:transparent; color:#8b949e; cursor:pointer; font-size:0.82em; transition:all 0.2s; }
+  .filter-btn.active, .filter-btn:hover { background:#6e40c9; border-color:#6e40c9; color:white; }
+  .container { padding:20px 40px; max-width:1400px; margin:0 auto; }
+  .tip-box { background:#1c2128; border:1px solid #a371f733; border-left:4px solid #a371f7; border-radius:8px; padding:14px 18px; margin-bottom:20px; font-size:0.88em; color:#8b949e; }
+  .count-bar { color:#8b949e; font-size:0.85em; margin-bottom:16px; }
+  .acronym-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:10px; }
+  .ac-card { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:12px 16px; transition:all 0.2s; }
+  .ac-card:hover { border-color:#a371f7; }
+  .ac-abbr { font-size:1.2em; font-weight:800; color:#d2a8ff; font-family:monospace; }
+  .ac-full { font-size:0.88em; color:#c9d1d9; margin:4px 0; }
+  .ac-note { font-size:0.8em; color:#8b949e; }
+  .cat-badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:0.7em; font-weight:700; margin-bottom:6px; }
+  .cat-disease { background:rgba(255,123,114,0.15); color:#ff7b72; }
+  .cat-drug { background:rgba(63,185,80,0.15); color:#3fb950; }
+  .cat-procedure { background:rgba(88,166,255,0.15); color:#58a6ff; }
+  .cat-syndromic { background:rgba(163,113,247,0.2); color:#d2a8ff; }
+  .cat-general { background:rgba(139,148,158,0.15); color:#8b949e; }
+  .cat-lab { background:rgba(227,179,65,0.15); color:#e3b341; }
+  .hidden { display:none; }
+  .section-head { font-size:1.15em; font-weight:700; color:#a371f7; margin:28px 0 12px; padding-bottom:8px; border-bottom:1px solid #21262d; }
+</style>
+</head>
+<body>
+<div class="header">
+  <a href="index.html" class="back">← Back to Index</a>
+  <h1>📋 Dermatology Acronyms & Abbreviations</h1>
+  <p>Complete reference — disease acronyms, syndromes, procedures, drugs, and documentation shorthands</p>
+</div>
+<div class="controls">
+  <input type="text" class="search" id="searchBox" placeholder="Type acronym or full form to search..." oninput="filterCards()">
+  <button class="filter-btn active" onclick="filterCat('all', this)">All</button>
+  <button class="filter-btn" onclick="filterCat('syndromic', this)">Syndrome Acronyms</button>
+  <button class="filter-btn" onclick="filterCat('disease', this)">Diseases</button>
+  <button class="filter-btn" onclick="filterCat('procedure', this)">Procedures</button>
+  <button class="filter-btn" onclick="filterCat('drug', this)">Drugs/Tx</button>
+  <button class="filter-btn" onclick="filterCat('lab', this)">Lab/Investigations</button>
+  <button class="filter-btn" onclick="filterCat('general', this)">General/Docs</button>
+</div>
+<div class="container">
+  <div class="tip-box">💡 <strong>High-yield Syndrome Acronyms:</strong> LEOPARD, LAMB, NAME, POEMS, DRESS, AGEP, SAPHO, PAPA, CREST, PHACES, CHILD, KID, BIDS — these full expansions are frequently asked in PG exams.</div>
+  <div class="count-bar" id="countBar">Showing all acronyms</div>
+  <div class="acronym-grid" id="acGrid">
+    <!-- SYNDROME ACRONYMS - HIGH YIELD -->
+    <div class="ac-card" data-cat="syndromic" data-text="leopard lentigines electrocardiographic conduction ocular hypertelorism pulmonary valve stenosis anomalies genitalia retardation growth deafness PTPN11"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">LEOPARD</div><div class="ac-full">Lentigines, ECG conduction defects, Ocular hypertelorism, Pulmonary stenosis, Abnormal genitalia, Retardation of growth, Deafness</div><div class="ac-note">⚡ PTPN11/RAF1 mutation; AD; overlap with Noonan syndrome</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="LAMB lentigines atrial myxoma mucocutaneous myxomas blue nevi carney complex"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">LAMB</div><div class="ac-full">Lentigines, Atrial myxoma, Mucocutaneous myxomas, Blue nevi</div><div class="ac-note">⚡ Carney complex; cardiac myxoma with skin lesions</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="NAME nevi atrial myxoma myxoid neurofibromata ephelides"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">NAME</div><div class="ac-full">Nevi, Atrial myxoma, Myxoid neurofibromas, Ephelides</div><div class="ac-note">⚡ Same spectrum as LAMB / Carney complex</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="POEMS polyneuropathy organomegaly endocrinopathy M protein skin changes"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">POEMS</div><div class="ac-full">Polyneuropathy, Organomegaly, Endocrinopathy, M-protein, Skin changes</div><div class="ac-note">⚡ Skin: hyperpigmentation, hypertrichosis, hemangiomas, white nails</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="DRESS drug rash eosinophilia systemic symptoms anticonvulsants carbamazepine"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">DRESS</div><div class="ac-full">Drug Rash with Eosinophilia and Systemic Symptoms</div><div class="ac-note">⚡ Anticonvulsants, sulfonamides, allopurinol; HHV-6 reactivation</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="AGEP acute generalized exanthematous pustulosis aminopenicillins diltiazem"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">AGEP</div><div class="ac-full">Acute Generalized Exanthematous Pustulosis</div><div class="ac-note">⚡ Small sterile pustules on erythema base; drugs — β-lactams, CCBs</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="SAPHO synovitis acne pustulosis hyperostosis osteitis DIRA"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">SAPHO</div><div class="ac-full">Synovitis, Acne, Pustulosis, Hyperostosis, Osteitis</div><div class="ac-note">⚡ Palmoplantar pustulosis + anterior chest wall osteitis</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="PAPA pyogenic arthritis pyoderma gangrenosum acne PSTPIP1"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">PAPA</div><div class="ac-full">Pyogenic Arthritis, Pyoderma Gangrenosum, Acne</div><div class="ac-note">⚡ PSTPIP1 mutation; autoinflammatory disorder</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="CREST calcinosis raynaud esophageal dysmotility sclerodactyly telangiectasia limited systemic sclerosis"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">CREST</div><div class="ac-full">Calcinosis, Raynaud's, Esophageal dysmotility, Sclerodactyly, Telangiectasia</div><div class="ac-note">⚡ Limited systemic sclerosis; anti-centromere antibody positive</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="PHACES posterior fossa malformations hemangioma arterial anomalies cardiac eye sternal"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">PHACES</div><div class="ac-full">Posterior fossa malformations, Hemangioma, Arterial anomalies, Cardiac defects, Eye anomalies, Sternal defects</div><div class="ac-note">⚡ Large facial infantile hemangioma + structural anomalies</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="CHILD congenital hemidysplasia ichthyosiform erythroderma limb defects"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">CHILD</div><div class="ac-full">Congenital Hemidysplasia, Ichthyosiform Erythroderma, Limb Defects</div><div class="ac-note">⚡ X-linked dominant; NSDHL gene; unilateral involvement</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="KID keratitis ichthyosis deafness syndrome"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">KID</div><div class="ac-full">Keratitis, Ichthyosis, Deafness</div><div class="ac-note">⚡ GJB2 (connexin 26) mutation; risk of SCC in skin</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="BIDS brittle hair intellectual impairment decreased fertility short stature trichothiodystrophy"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">BIDS</div><div class="ac-full">Brittle hair, Intellectual impairment, Decreased fertility, Short stature</div><div class="ac-note">⚡ Trichothiodystrophy; sulphur-deficient brittle hair</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="IBIDS ichthyosis BIDS"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">IBIDS</div><div class="ac-full">Ichthyosis + BIDS</div><div class="ac-note">⚡ Trichothiodystrophy with ichthyosis component</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="PIBIDS photosensitivity IBIDS"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">PIBIDS</div><div class="ac-full">Photosensitivity + Ichthyosis + BIDS</div><div class="ac-note">⚡ Most severe form of trichothiodystrophy</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="ILVEN inflammatory linear verrucous epidermal nevus"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">ILVEN</div><div class="ac-full">Inflammatory Linear Verrucous Epidermal Nevus</div><div class="ac-note">⚡ Pruritic linear lesion along Blaschko's lines; left leg most common</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="EMPACT epidermal nevus metabolic skin peripheral arthritis central hyperhidrosis thyroid"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">EMPACT</div><div class="ac-full">Epidermal nevus, Metabolic skin lesions, Peripheral arthropathy, Adrenal disease, Central nervous system, Thyroid disease</div><div class="ac-note">⚡ Nevus-associated systemic features</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="CLOVE congenital lipomatous overgrowth vascular malformations epidermal nevi spinal scoliosis PIK3CA"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">CLOVE</div><div class="ac-full">Congenital Lipomatous Overgrowth, Vascular malformations, Epidermal nevi, Spinal scoliosis</div><div class="ac-note">⚡ PIK3CA pathway mutation; overgrowth syndrome</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="MIDAS microphthalmia dermal aplasia sclerocornea X-linked dominant"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">MIDAS</div><div class="ac-full">Microphthalmia, Dermal Aplasia, Sclerocornea</div><div class="ac-note">⚡ X-linked dominant; aplasia cutis congenita of face</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="SACRAL spinal dysraphism anogenital anomalies cutaneous anomalies renal vesicoureteral anomalies lumbosacral"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">SACRAL</div><div class="ac-full">Spinal dysraphism, Anogenital anomalies, Cutaneous anomalies, Renal, Vesicoureteral anomalies, Lumbosacral</div><div class="ac-note">⚡ Lumbosacral hemangioma with underlying dysraphism</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="WILD wiskott-aldrich immunodeficiency lymphoma dysplasia"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">WILD</div><div class="ac-full">Wiskott-Aldrich-like immunodeficiency, Lymphoma, Dysplasia</div><div class="ac-note">⚡ Rare immunodeficiency syndrome</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="SDRIFE symmetrical drug-related intertriginous flexural exanthema baboon syndrome"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">SDRIFE</div><div class="ac-full">Symmetrical Drug-Related Intertriginous and Flexural Exanthema</div><div class="ac-note">⚡ Baboon syndrome — bright red buttocks + flexural involvement</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="REM reticular erythematous mucinosis"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">REM</div><div class="ac-full">Reticular Erythematous Mucinosis</div><div class="ac-note">⚡ Midline chest plaque; dermal mucin deposits; F>M</div></div>
+    <div class="ac-card" data-cat="syndromic" data-text="COIF congenital onychodysplasia index fingers DOOR micro-onychia"><span class="cat-badge cat-syndromic">Syndrome</span><div class="ac-abbr">COIF</div><div class="ac-full">Congenital Onychodysplasia of Index Fingers</div><div class="ac-note">⚡ Iso-Kikuchi syndrome; nail dysplasia of index fingers</div></div>
+    <!-- DISEASE ABBREVIATIONS -->
+    <div class="ac-card" data-cat="disease" data-text="BCC basal cell carcinoma rodent ulcer"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">BCC</div><div class="ac-full">Basal Cell Carcinoma</div><div class="ac-note">Most common skin cancer; rodent ulcer</div></div>
+    <div class="ac-card" data-cat="disease" data-text="SCC squamous cell carcinoma"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">SCC</div><div class="ac-full">Squamous Cell Carcinoma</div><div class="ac-note">SCCis = SCC in situ (Bowen's disease)</div></div>
+    <div class="ac-card" data-cat="disease" data-text="MM malignant melanoma ABCDE"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">MM</div><div class="ac-full">Malignant Melanoma</div><div class="ac-note">ALM = Acral Lentiginous, LMM = Lentigo Maligna Melanoma</div></div>
+    <div class="ac-card" data-cat="disease" data-text="MF mycosis fungoides CTCL patch plaque tumor"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">MF / CTCL</div><div class="ac-full">Mycosis Fungoides / Cutaneous T-Cell Lymphoma</div><div class="ac-note">SS = Sézary Syndrome (leukemic variant)</div></div>
+    <div class="ac-card" data-cat="disease" data-text="DLE discoid lupus erythematosus scarring alopecia"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">DLE</div><div class="ac-full">Discoid Lupus Erythematosus</div><div class="ac-note">SCLE = Subacute Cutaneous Lupus; SLE = Systemic</div></div>
+    <div class="ac-card" data-cat="disease" data-text="BP bullous pemphigoid PV pemphigus vulgaris"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">BP / PV</div><div class="ac-full">Bullous Pemphigoid / Pemphigus Vulgaris</div><div class="ac-note">BP: subepidermal; PV: intraepidermal (suprabasal)</div></div>
+    <div class="ac-card" data-cat="disease" data-text="AD atopic dermatitis eczema IgE Th2"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">AD</div><div class="ac-full">Atopic Dermatitis</div><div class="ac-note">ACD = Allergic Contact; ICD = Irritant Contact</div></div>
+    <div class="ac-card" data-cat="disease" data-text="HS hidradenitis suppurativa Hurley stage acne inversa"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">HS</div><div class="ac-full">Hidradenitis Suppurativa</div><div class="ac-note">Acne inversa; Hurley stages I-III</div></div>
+    <div class="ac-card" data-cat="disease" data-text="LP lichen planus LPP lichen planopilaris FFA frontal fibrosing alopecia"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">LP / LPP</div><div class="ac-full">Lichen Planus / Lichen Planopilaris</div><div class="ac-note">FFA = Frontal Fibrosing Alopecia (LPP variant)</div></div>
+    <div class="ac-card" data-cat="disease" data-text="AA alopecia areata AT totalis AU universalis"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">AA</div><div class="ac-full">Alopecia Areata</div><div class="ac-note">AT = totalis (whole scalp); AU = universalis (whole body)</div></div>
+    <div class="ac-card" data-cat="disease" data-text="FFA frontal fibrosing alopecia CCCA central centrifugal cicatricial"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">FFA / CCCA</div><div class="ac-full">Frontal Fibrosing Alopecia / Central Centrifugal Cicatricial Alopecia</div><div class="ac-note">Scarring alopecias; hair line recession</div></div>
+    <div class="ac-card" data-cat="disease" data-text="PRP pityriasis rubra pilaris PLEVA pityriasis lichenoides varioliformis acuta"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">PRP / PLEVA</div><div class="ac-full">Pityriasis Rubra Pilaris / Pityriasis Lichenoides et Varioliformis Acuta</div><div class="ac-note">PRP: salmon-colored erythroderma with islands of sparing</div></div>
+    <div class="ac-card" data-cat="disease" data-text="GA granuloma annulare NL necrobiosis lipoidica interstitial palisading granuloma"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">GA / NL</div><div class="ac-full">Granuloma Annulare / Necrobiosis Lipoidica</div><div class="ac-note">Both show palisading granulomas; NL — pretibial, DM association</div></div>
+    <div class="ac-card" data-cat="disease" data-text="PG pyoderma gangrenosum pyogenic granuloma neutrophilic pathergy"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">PG</div><div class="ac-full">Pyoderma Gangrenosum OR Pyogenic Granuloma</div><div class="ac-note">Context-dependent; PG (gangrenosum) shows pathergy</div></div>
+    <div class="ac-card" data-cat="disease" data-text="TEN toxic epidermal necrolysis SJS Stevens-Johnson syndrome mucosal"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">TEN / SJS</div><div class="ac-full">Toxic Epidermal Necrolysis / Stevens-Johnson Syndrome</div><div class="ac-note">TEN: >30% BSA; SJS: <10%; overlap: 10-30%</div></div>
+    <div class="ac-card" data-cat="disease" data-text="DSAP disseminated superficial actinic porokeratosis cornoid lamella"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">DSAP</div><div class="ac-full">Disseminated Superficial Actinic Porokeratosis</div><div class="ac-note">UV-induced; white track on dermoscopy</div></div>
+    <div class="ac-card" data-cat="disease" data-text="CARP confluent reticulated papillomatosis Gougerot-Carteaud minocycline"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">CARP</div><div class="ac-full">Confluent and Reticulated Papillomatosis</div><div class="ac-note">Gougerot-Carteaud; treats with minocycline/azithromycin</div></div>
+    <div class="ac-card" data-cat="disease" data-text="DN dysplastic nevus AFX atypical fibroxanthoma SK seborrhoeic keratosis"><span class="cat-badge cat-disease">Disease</span><div class="ac-abbr">DN / AFX</div><div class="ac-full">Dysplastic Nevus / Atypical Fibroxanthoma</div><div class="ac-note">Both require histology for diagnosis</div></div>
+    <!-- PROCEDURES -->
+    <div class="ac-card" data-cat="procedure" data-text="PUVA psoralen UVA phototherapy psoriasis vitiligo"><span class="cat-badge cat-procedure">Procedure</span><div class="ac-abbr">PUVA</div><div class="ac-full">Psoralen + UVA Phototherapy</div><div class="ac-note">Oral/topical psoralen; risk of PUVA freckles, PUVA lentigines, SCC</div></div>
+    <div class="ac-card" data-cat="procedure" data-text="NBUVB narrowband UVB phototherapy 311nm psoriasis vitiligo"><span class="cat-badge cat-procedure">Procedure</span><div class="ac-abbr">NBUVB</div><div class="ac-full">Narrowband Ultraviolet B (311 nm)</div><div class="ac-note">Preferred over PUVA; no psoralen needed; safer</div></div>
+    <div class="ac-card" data-cat="procedure" data-text="PDT photodynamic therapy ALA MAL actinic keratosis BCC"><span class="cat-badge cat-procedure">Procedure</span><div class="ac-abbr">PDT</div><div class="ac-full">Photodynamic Therapy</div><div class="ac-note">Topical ALA or MAL + light; for AK, superficial BCC, field cancerization</div></div>
+    <div class="ac-card" data-cat="procedure" data-text="MOHS micrographic surgery BCC SCC margin controlled"><span class="cat-badge cat-procedure">Procedure</span><div class="ac-abbr">MOHS</div><div class="ac-full">Mohs Micrographic Surgery</div><div class="ac-note">100% margin examination; gold standard for BCC/SCC in critical areas</div></div>
+    <div class="ac-card" data-cat="procedure" data-text="DIF direct immunofluorescence IIF indirect bullous autoimmune"><span class="cat-badge cat-procedure">Procedure</span><div class="ac-abbr">DIF / IIF</div><div class="ac-full">Direct / Indirect Immunofluorescence</div><div class="ac-note">DIF: on patient's skin; IIF: patient serum on substrate</div></div>
+    <div class="ac-card" data-cat="procedure" data-text="ED&C electrodesiccation curettage superficial BCC AK"><span class="cat-badge cat-procedure">Procedure</span><div class="ac-abbr">ED&C</div><div class="ac-full">Electrodesiccation and Curettage</div><div class="ac-note">For superficial BCC, AK, pyogenic granuloma</div></div>
+    <div class="ac-card" data-cat="procedure" data-text="WLE wide local excision melanoma sarcoma margins"><span class="cat-badge cat-procedure">Procedure</span><div class="ac-abbr">WLE</div><div class="ac-full">Wide Local Excision</div><div class="ac-note">Standard surgical treatment for melanoma with adequate margins</div></div>
+    <div class="ac-card" data-cat="procedure" data-text="IPL intense pulsed light hair removal vascular pigment"><span class="cat-badge cat-procedure">Procedure</span><div class="ac-abbr">IPL</div><div class="ac-full">Intense Pulsed Light</div><div class="ac-note">Broadband light; LHR, vascular lesions, pigmentation</div></div>
+    <!-- DRUGS -->
+    <div class="ac-card" data-cat="drug" data-text="MTX methotrexate psoriasis DM CTD folic acid"><span class="cat-badge cat-drug">Drug/Tx</span><div class="ac-abbr">MTX</div><div class="ac-full">Methotrexate</div><div class="ac-note">Psoriasis, DM, CTDs; weekly dosing; folic acid supplement</div></div>
+    <div class="ac-card" data-cat="drug" data-text="MMF mycophenolate mofetil pemphigus BP lupus"><span class="cat-badge cat-drug">Drug/Tx</span><div class="ac-abbr">MMF</div><div class="ac-full">Mycophenolate Mofetil</div><div class="ac-note">Steroid-sparing; pemphigus, BP, lupus</div></div>
+    <div class="ac-card" data-cat="drug" data-text="HCQ hydroxychloroquine lupus DLE SCLE CLE antimalarial"><span class="cat-badge cat-drug">Drug/Tx</span><div class="ac-abbr">HCQ</div><div class="ac-full">Hydroxychloroquine</div><div class="ac-note">Lupus, DLE, SCLE; ophthalmology monitoring needed</div></div>
+    <div class="ac-card" data-cat="drug" data-text="IVIG intravenous immunoglobulin SJS TEN Kawasaki SSSS"><span class="cat-badge cat-drug">Drug/Tx</span><div class="ac-abbr">IVIG</div><div class="ac-full">Intravenous Immunoglobulin</div><div class="ac-note">TEN, Kawasaki disease, SSSS, pemphigus refractory</div></div>
+    <div class="ac-card" data-cat="drug" data-text="CsA cyclosporine psoriasis atopic eczema pemphigus calcineurin inhibitor"><span class="cat-badge cat-drug">Drug/Tx</span><div class="ac-abbr">CsA</div><div class="ac-full">Cyclosporine</div><div class="ac-note">Psoriasis, AD, pemphigus; nephrotoxicity monitoring</div></div>
+    <div class="ac-card" data-cat="drug" data-text="AZA azathioprine 6-MP thiopurine methyltransferase TPMT pemphigus BP"><span class="cat-badge cat-drug">Drug/Tx</span><div class="ac-abbr">AZA</div><div class="ac-full">Azathioprine</div><div class="ac-note">Check TPMT level before starting; BP, pemphigus, SLE</div></div>
+    <div class="ac-card" data-cat="drug" data-text="5-FU 5-fluorouracil topical AK Bowen superficial BCC"><span class="cat-badge cat-drug">Drug/Tx</span><div class="ac-abbr">5-FU</div><div class="ac-full">5-Fluorouracil</div><div class="ac-note">Topical: AK, Bowen's, superficial BCC; systemic: SCC</div></div>
+    <div class="ac-card" data-cat="drug" data-text="ISO isotretinoin acne retinoid iPLEDGE teratogen"><span class="cat-badge cat-drug">Drug/Tx</span><div class="ac-abbr">ISO</div><div class="ac-full">Isotretinoin</div><div class="ac-note">Oral retinoid; gold standard for severe acne; teratogenic</div></div>
+    <div class="ac-card" data-cat="drug" data-text="IMQ imiquimod TLR7 agonist AK superficial BCC wart molluscum"><span class="cat-badge cat-drug">Drug/Tx</span><div class="ac-abbr">IMQ</div><div class="ac-full">Imiquimod</div><div class="ac-note">TLR-7 agonist; topical immunomodulator; AK, sBCC, warts</div></div>
+    <div class="ac-card" data-cat="drug" data-text="TNFi TNF inhibitor adalimumab infliximab etanercept psoriasis HS"><span class="cat-badge cat-drug">Drug/Tx</span><div class="ac-abbr">TNFi</div><div class="ac-full">Tumor Necrosis Factor Inhibitor</div><div class="ac-note">Adalimumab, infliximab, etanercept; psoriasis, HS</div></div>
+    <div class="ac-card" data-cat="drug" data-text="IL-17i interleukin 17 inhibitor secukinumab ixekizumab psoriasis PsA"><span class="cat-badge cat-drug">Drug/Tx</span><div class="ac-abbr">IL-17i</div><div class="ac-full">Interleukin-17 Inhibitor</div><div class="ac-note">Secukinumab, ixekizumab; plaque psoriasis, PsA</div></div>
+    <div class="ac-card" data-cat="drug" data-text="IL-23i interleukin 23 inhibitor guselkumab risankizumab psoriasis"><span class="cat-badge cat-drug">Drug/Tx</span><div class="ac-abbr">IL-23i</div><div class="ac-full">Interleukin-23 Inhibitor</div><div class="ac-note">Guselkumab, risankizumab, tildrakizumab; psoriasis</div></div>
+    <div class="ac-card" data-cat="drug" data-text="TCS topical corticosteroid potency classification Stoughton-Cornell"><span class="cat-badge cat-drug">Drug/Tx</span><div class="ac-abbr">TCS</div><div class="ac-full">Topical Corticosteroid</div><div class="ac-note">7 classes (US) or 4 groups; Class I = most potent (clobetasol)</div></div>
+    <!-- LAB/INVESTIGATIONS -->
+    <div class="ac-card" data-cat="lab" data-text="KOH potassium hydroxide preparation fungal hyphae spores"><span class="cat-badge cat-lab">Lab</span><div class="ac-abbr">KOH</div><div class="ac-full">Potassium Hydroxide Preparation</div><div class="ac-note">Fungal elements visualization; add DMSO for scalp specimens</div></div>
+    <div class="ac-card" data-cat="lab" data-text="TBSA total body surface area burn rule nines Wallace"><span class="cat-badge cat-lab">Lab/Measure</span><div class="ac-abbr">TBSA</div><div class="ac-full">Total Body Surface Area</div><div class="ac-note">Rule of 9s (Wallace) / Lund-Browder chart for burns</div></div>
+    <div class="ac-card" data-cat="lab" data-text="PASI psoriasis area severity index BSA score"><span class="cat-badge cat-lab">Score</span><div class="ac-abbr">PASI</div><div class="ac-full">Psoriasis Area and Severity Index</div><div class="ac-note">PASI 75/90/100 = treatment response benchmarks</div></div>
+    <div class="ac-card" data-cat="lab" data-text="EASI eczema area severity index atopic dermatitis SCORAD"><span class="cat-badge cat-lab">Score</span><div class="ac-abbr">EASI / SCORAD</div><div class="ac-full">Eczema Area and Severity Index / SCORing Atopic Dermatitis</div><div class="ac-note">Standardized AD severity measures</div></div>
+    <div class="ac-card" data-cat="lab" data-text="ABCDE asymmetry border color diameter evolving melanoma screening"><span class="cat-badge cat-lab">Score/Rule</span><div class="ac-abbr">ABCDE</div><div class="ac-full">Asymmetry, Border, Color, Diameter, Evolving</div><div class="ac-note">Melanoma screening rule; E = most important — change</div></div>
+  </div>
+  <div id="noResults" class="hidden" style="text-align:center;padding:60px;color:#8b949e;">No acronyms found matching your search.</div>
+</div>
+<script>
+  let currentCat = 'all';
+  function filterCards() {
+    const q = document.getElementById('searchBox').value.toLowerCase();
+    const cards = document.querySelectorAll('#acGrid .ac-card');
+    let count = 0;
+    cards.forEach(card => {
+      const text = (card.innerText + card.getAttribute('data-text')).toLowerCase();
+      const cat = card.getAttribute('data-cat');
+      const catMatch = currentCat === 'all' || cat === currentCat;
+      const textMatch = !q || text.includes(q);
+      if (catMatch && textMatch) { card.classList.remove('hidden'); count++; }
+      else { card.classList.add('hidden'); }
+    });
+    document.getElementById('countBar').textContent = 'Showing ' + count + ' acronyms';
+    document.getElementById('noResults').classList.toggle('hidden', count > 0);
+  }
+  function filterCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterCards();
+  }
+</script>
+</body>
+</html>
